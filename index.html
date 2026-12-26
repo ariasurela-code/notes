@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>नोट्स</title>
+<title>Notes</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0A5FD6"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -75,31 +75,31 @@ h2.s{font-size:.78rem;color:var(--mute);margin:8px 0 2px;font-weight:600}
 </head>
 <body>
 <div id="app">
-<aside id="side" aria-label="फ़ोल्डर और नोट">
-  <div class="bar" style="padding:0;border:0;background:none"><h1 style="font-size:1.3rem;margin:0;flex:1">नोट्स</h1><button class="b" id="theme" aria-label="डार्क / लाइट मोड बदलो">🌓</button></div>
-  <input type="search" id="q" placeholder="शीर्षक या लिखावट खोजो (Ctrl+K)" aria-label="नोट खोजो">
-  <h2 class="s">फ़ोल्डर</h2><div id="folders"></div><div id="fact" class="bar" style="padding:0;border:0;background:none"></div>
-  <button class="b" id="newFolder">📁 नया फ़ोल्डर</button>
-  <h2 class="s">नोट</h2><button class="b pri" id="newNote">＋ नया नोट (Alt+N)</button><div id="notes" style="display:flex;flex-direction:column;gap:6px"></div>
-  <details><summary style="cursor:pointer;min-height:32px">⌨ शॉर्टकट</summary><p style="font-size:.82rem;color:var(--mute)">Ctrl+Z / Ctrl+Y: पीछे/आगे · Ctrl+B/I/U: मोटा/तिरछा/रेखांकित · Ctrl+K: खोज · Ctrl+P: PDF/प्रिंट · Alt+N: नया नोट · Alt+P: नया पेज · फ्रीफ़ॉर्म: Delete हटाओ, तीर हिलाओ, Enter लिखो, +/− ज़ूम, Ctrl+स्क्रॉल या दो उँगलियाँ ज़ूम</p></details>
+<aside id="side" aria-label="Folders and notes">
+  <div class="bar" style="padding:0;border:0;background:none"><h1 style="font-size:1.3rem;margin:0;flex:1">Notes</h1><button class="b" id="theme" aria-label="Toggle dark / light">🌓</button></div>
+  <input type="search" id="q" placeholder="Search title or text (Ctrl+K)" aria-label="Search notes">
+  <h2 class="s">Folder</h2><div id="folders"></div><div id="fact" class="bar" style="padding:0;border:0;background:none"></div>
+  <button class="b" id="newFolder">📁 New folder</button>
+  <h2 class="s">Note</h2><button class="b pri" id="newNote">＋ New note (Alt+N)</button><div id="notes" style="display:flex;flex-direction:column;gap:6px"></div>
+  <details><summary style="cursor:pointer;min-height:32px">⌨ Shortcuts</summary><p style="font-size:.82rem;color:var(--mute)">Ctrl+Z / Ctrl+Y: undo/redo · Ctrl+B/I/U: bold/italic/underline · Ctrl+K: search · Ctrl+P: PDF/Print · Alt+N: New note · Alt+P: New page · Board: Delete removes, arrows move, Enter edits, +/− zoom, Ctrl+scroll or two fingers zoom</p></details>
 </aside>
 <div id="main">
-  <header class="bar" role="toolbar" aria-label="नोट के काम">
-    <button class="b" id="menu" aria-label="मेन्यू खोलो" aria-expanded="false">☰</button>
-    <input id="title" aria-label="नोट का शीर्षक" placeholder="शीर्षक">
-    <button class="b" id="pin" aria-label="पिन करो" aria-pressed="false">📌</button>
-    <button class="b" id="star" aria-label="ज़रूरी चिह्नित करो" aria-pressed="false">★</button>
-    <select id="mv" aria-label="फ़ोल्डर में डालो"></select>
-    <button class="b" id="dupN" aria-label="नोट की कॉपी बनाओ">⎘</button>
-    <button class="b" id="delN" aria-label="नोट हटाओ">🗑</button>
-    <button class="b" id="impPdf">PDF खोलो</button>
-    <button class="b pri" id="expPdf">PDF / प्रिंट</button>
-    <button class="b" id="undo" aria-label="पीछे जाओ">↩</button><button class="b" id="redo" aria-label="आगे करो">↪</button>
+  <header class="bar" role="toolbar" aria-label="Note actions">
+    <button class="b" id="menu" aria-label="Open menu" aria-expanded="false">☰</button>
+    <input id="title" aria-label="Note title" placeholder="Title">
+    <button class="b" id="pin" aria-label="Pin" aria-pressed="false">📌</button>
+    <button class="b" id="star" aria-label="Mark important" aria-pressed="false">★</button>
+    <select id="mv" aria-label="Move to folder"></select>
+    <button class="b" id="dupN" aria-label="Duplicate note">⎘</button>
+    <button class="b" id="delN" aria-label="Delete note">🗑</button>
+    <button class="b" id="impPdf">Open PDF</button>
+    <button class="b pri" id="expPdf">PDF / Print</button>
+    <button class="b" id="undo" aria-label="Undo">↩</button><button class="b" id="redo" aria-label="Redo">↪</button>
     <span id="saved" aria-hidden="true"></span>
   </header>
-  <div id="modes"></div><div id="tools" role="toolbar" aria-label="पेज के औज़ार"></div>
-  <div class="cols"><nav id="pages" aria-label="पेज"></nav><main id="stage"></main></div>
-  <div id="pal" role="dialog" aria-label="रंग चुनो"></div>
+  <div id="modes"></div><div id="tools" role="toolbar" aria-label="Page tools"></div>
+  <div class="cols"><nav id="pages" aria-label="page"></nav><main id="stage"></main></div>
+  <div id="pal" role="dialog" aria-label="Pick colour"></div>
 </div>
 </div>
 <div id="printRoot"></div><div id="status" class="sr" role="status" aria-live="polite"></div>
@@ -114,14 +114,14 @@ const KEY='notesAppV1',H={},T={tool:'pen',size:4},F={tool:'select',from:null};le
 const mkPage=t=>({id:uid(),type:t,title:'',bg:'ruled',html:'',ink:'',base:'',w:900,h:1200,items:[],conn:[],view:{x:40,y:40,z:1}});
 const mkNote=(t,ty)=>({id:uid(),title:t,folder:null,pin:false,star:false,upd:Date.now(),pages:[mkPage(ty||'text')]});
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!S||!S.notes||!S.notes.length){const n=mkNote('स्वागत है');n.pages[0].html='<h1>स्वागत है</h1><p>यहाँ लिखो, हाथ से बनाओ, या फ्रीफ़ॉर्म कैनवास पर विचार जोड़ो। सब कुछ अपने-आप इसी डिवाइस में सेव होता है।</p>';S={folders:[],notes:[n],cur:{n:n.id,p:n.pages[0].id,f:'all'},theme:null,colors:[]}}
+if(!S||!S.notes||!S.notes.length){const n=mkNote('Welcome');n.pages[0].html='<h1>Welcome</h1><p>Type here, draw by hand, or add ideas on the board. Everything saves on this device.</p>';S={folders:[],notes:[n],cur:{n:n.id,p:n.pages[0].id,f:'all'},theme:null,colors:[]}}
 const N=()=>S.notes.find(n=>n.id===S.cur.n)||(S.cur.n=S.notes[0].id,S.notes[0]);
 const P=()=>{const n=N();return n.pages.find(p=>p.id===S.cur.p)||(S.cur.p=n.pages[0].id,n.pages[0])};
 const touch=()=>{N().upd=Date.now()};
-function save(){dirty=true;$('#saved').textContent='सेव हो रहा है…';clearTimeout(tmr);tmr=setTimeout(flush,400)}
+function save(){dirty=true;$('#saved').textContent='Saving…';clearTimeout(tmr);tmr=setTimeout(flush,400)}
 const DB=new Promise((ok,no)=>{const r=indexedDB.open('notesDB',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
 const idb=async(mode,fn)=>{const db=await DB;return new Promise((ok,no)=>{const t=db.transaction('s',mode),q=fn(t.objectStore('s'));t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=()=>no(t.error)})};
-async function flush(){if(!dirty)return;dirty=false;try{await idb('readwrite',o=>o.put(JSON.stringify(S),KEY));$('#saved').textContent='✓ सेव हुआ'}catch(e){dirty=true;$('#saved').textContent='⚠ स्टोरेज भर गया';say('स्टोरेज भर गया। ज़रूरी पेज PDF में निकाल लो और पुराने पेज हटाओ।')}}
+async function flush(){if(!dirty)return;dirty=false;try{await idb('readwrite',o=>o.put(JSON.stringify(S),KEY));$('#saved').textContent='✓ Saved'}catch(e){dirty=true;$('#saved').textContent='⚠ Storage full';say('Storage is full. Export important pages as PDF and delete old ones.')}}
 addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>document.hidden&&flush());
 addEventListener('beforeunload',e=>{flush();if(dirty){e.preventDefault();e.returnValue=''}});
 
@@ -129,8 +129,8 @@ addEventListener('beforeunload',e=>{flush();if(dirty){e.preventDefault();e.retur
 const snapOf=p=>JSON.stringify(p.type==='text'?{html:p.html,over:p.over||''}:p.type==='draw'?{ink:p.ink}:{items:p.items,conn:p.conn});
 const hist=p=>H[p.id]||(H[p.id]={u:[snapOf(p)],r:[]});
 function commit(p){const h=hist(p),s=snapOf(p);if(h.u[h.u.length-1]===s)return;h.u.push(s);if(h.u.length>30)h.u.shift();h.r=[];touch();save();renderPages(true)}
-function undo(){const p=P(),h=hist(p);if(h.u.length<2){say('और पीछे नहीं');return}h.r.push(h.u.pop());Object.assign(p,JSON.parse(h.u[h.u.length-1]));renderStage();save();say('पीछे गए')}
-function redo(){const p=P(),h=hist(p);if(!h.r.length){say('आगे कुछ नहीं');return}const s=h.r.pop();h.u.push(s);Object.assign(p,JSON.parse(s));renderStage();save();say('आगे आए')}
+function undo(){const p=P(),h=hist(p);if(h.u.length<2){say('Nothing to undo');return}h.r.push(h.u.pop());Object.assign(p,JSON.parse(h.u[h.u.length-1]));renderStage();save();say('Undone')}
+function redo(){const p=P(),h=hist(p);if(!h.r.length){say('Nothing to redo');return}const s=h.r.pop();h.u.push(s);Object.assign(p,JSON.parse(s));renderStage();save();say('Redone')}
 $('#undo').onclick=undo;$('#redo').onclick=redo;
 
 // sidebar
@@ -140,33 +140,33 @@ function renderSide(){
  const f=S.cur.f,q=$('#q').value.trim().toLowerCase(),fl=[];
  const walk=(par,d)=>S.folders.filter(x=>x.parent===par).forEach(x=>{fl.push([x,d]);walk(x.id,d+1)});walk(null,0);
  const row=(k,t,d)=>`<button class="b fr" data-f="${k}" aria-pressed="${f===k}" style="padding-left:${11+d*16}px">${t}</button>`;
- $('#folders').innerHTML=row('all','📚 सब नोट',0)+row('pin','📌 पिन किए',0)+row('star','★ ज़रूरी',0)+fl.map(([x,d])=>row(x.id,'📁 '+esc(x.name),d)).join('');
- const isF=S.folders.some(x=>x.id===f);$('#fact').innerHTML=isF?'<button class="b" data-a="ren">नाम बदलो</button><button class="b" data-a="sub">उप-फ़ोल्डर</button><button class="b" data-a="del">हटाओ</button>':'';
+ $('#folders').innerHTML=row('all','📚 All notes',0)+row('pin','📌 Pinned',0)+row('star','★ Important',0)+fl.map(([x,d])=>row(x.id,'📁 '+esc(x.name),d)).join('');
+ const isF=S.folders.some(x=>x.id===f);$('#fact').innerHTML=isF?'<button class="b" data-a="ren">Rename</button><button class="b" data-a="sub">Subfolder</button><button class="b" data-a="del">Remove</button>':'';
  let list=S.notes.filter(n=>f==='all'||(f==='pin'?n.pin:f==='star'?n.star:descs(f).includes(n.folder)));
  if(q)list=list.filter(n=>plain(n).includes(q));
  list.sort((a,b)=>b.pin-a.pin||b.upd-a.upd);
- $('#notes').innerHTML=list.map(n=>`<button class="b nt" data-n="${n.id}" aria-current="${n.id===S.cur.n}">${n.pin?'📌 ':''}${n.star?'★ ':''}<b>${esc(n.title||'बिना शीर्षक')}</b><small>${new Date(n.upd).toLocaleDateString('hi-IN')} · ${n.pages.length} पेज</small></button>`).join('')||'<p style="color:var(--mute)">कोई नोट नहीं मिला।</p>';
- $('#mv').innerHTML='<option value="">फ़ोल्डर: कोई नहीं</option>'+fl.map(([x,d])=>`<option value="${x.id}" ${N().folder===x.id?'selected':''}>${'— '.repeat(d)}${esc(x.name)}</option>`).join('');
+ $('#notes').innerHTML=list.map(n=>`<button class="b nt" data-n="${n.id}" aria-current="${n.id===S.cur.n}">${n.pin?'📌 ':''}${n.star?'★ ':''}<b>${esc(n.title||'Untitled')}</b><small>${new Date(n.upd).toLocaleDateString('en-IN')} · ${n.pages.length} page</small></button>`).join('')||'<p style="color:var(--mute)">No notes found.</p>';
+ $('#mv').innerHTML='<option value="">Folder: none</option>'+fl.map(([x,d])=>`<option value="${x.id}" ${N().folder===x.id?'selected':''}>${'— '.repeat(d)}${esc(x.name)}</option>`).join('');
  const n=N();$('#pin').setAttribute('aria-pressed',n.pin);$('#star').setAttribute('aria-pressed',n.star);
 }
 $('#folders').onclick=e=>{const b=e.target.closest('[data-f]');if(b){S.cur.f=b.dataset.f;renderSide();save()}};
 $('#fact').onclick=e=>{const a=e.target.dataset.a,f=S.folders.find(x=>x.id===S.cur.f);if(!a||!f)return;
- if(a==='ren'){const v=prompt('नया नाम',f.name);if(v&&v.trim())f.name=v.trim()}
- else if(a==='sub'){const v=prompt('उप-फ़ोल्डर का नाम');if(v&&v.trim())S.folders.push({id:uid(),name:v.trim(),parent:f.id})}
- else if(confirm('फ़ोल्डर हटाओ? इसके नोट और उप-फ़ोल्डर ऊपर वाले फ़ोल्डर में चले जाएँगे।')){S.folders.forEach(x=>{if(x.parent===f.id)x.parent=f.parent});S.notes.forEach(n=>{if(n.folder===f.id)n.folder=f.parent});S.folders=S.folders.filter(x=>x!==f);S.cur.f='all'}
+ if(a==='ren'){const v=prompt('New name',f.name);if(v&&v.trim())f.name=v.trim()}
+ else if(a==='sub'){const v=prompt('Subfolder name');if(v&&v.trim())S.folders.push({id:uid(),name:v.trim(),parent:f.id})}
+ else if(confirm('Delete folder? Its notes and subfolders move to the parent folder.')){S.folders.forEach(x=>{if(x.parent===f.id)x.parent=f.parent});S.notes.forEach(n=>{if(n.folder===f.id)n.folder=f.parent});S.folders=S.folders.filter(x=>x!==f);S.cur.f='all'}
  save();renderSide()};
-$('#newFolder').onclick=()=>{const v=prompt('फ़ोल्डर का नाम');if(!v||!v.trim())return;const par=S.folders.some(x=>x.id===S.cur.f)?S.cur.f:null;S.folders.push({id:uid(),name:v.trim(),parent:par});S.cur.f='all';save();renderSide();say('फ़ोल्डर बना')};
+$('#newFolder').onclick=()=>{const v=prompt('Folder name');if(!v||!v.trim())return;const par=S.folders.some(x=>x.id===S.cur.f)?S.cur.f:null;S.folders.push({id:uid(),name:v.trim(),parent:par});S.cur.f='all';save();renderSide();say('Folder created')};
 $('#notes').onclick=e=>{const b=e.target.closest('[data-n]');if(b)pickNote(b.dataset.n)};
 $('#q').oninput=renderSide;
 function pickNote(id){S.cur.n=id;S.cur.p=N().pages[0].id;renderAll();save();closeMenu()}
-function newNote(){const n=mkNote('');if(S.folders.some(x=>x.id===S.cur.f))n.folder=S.cur.f;S.notes.push(n);S.cur.n=n.id;S.cur.p=n.pages[0].id;renderAll();save();closeMenu();$('#title').focus();say('नया नोट')}
+function newNote(){const n=mkNote('');if(S.folders.some(x=>x.id===S.cur.f))n.folder=S.cur.f;S.notes.push(n);S.cur.n=n.id;S.cur.p=n.pages[0].id;renderAll();save();closeMenu();$('#title').focus();say('New note')}
 $('#newNote').onclick=newNote;
 $('#title').oninput=e=>{N().title=e.target.value;touch();save();clearTimeout($('#title')._t);$('#title')._t=setTimeout(renderSide,300)};
-$('#pin').onclick=()=>{N().pin=!N().pin;save();renderSide();say(N().pin?'पिन किया':'पिन हटाया')};
+$('#pin').onclick=()=>{N().pin=!N().pin;save();renderSide();say(N().pin?'Pinned':'Unpinned')};
 $('#star').onclick=()=>{N().star=!N().star;save();renderSide()};
-$('#mv').onchange=e=>{N().folder=e.target.value||null;save();renderSide();say('नोट फ़ोल्डर में गया')};
-$('#dupN').onclick=()=>{const c=JSON.parse(JSON.stringify(N()));c.id=uid();c.title=(c.title||'बिना शीर्षक')+' की कॉपी';c.upd=Date.now();c.pages.forEach(p=>p.id=uid());S.notes.push(c);S.cur.n=c.id;S.cur.p=c.pages[0].id;renderAll();save();say('कॉपी बनी')};
-$('#delN').onclick=()=>{if(!confirm('यह नोट और उसके सारे पेज हमेशा के लिए हट जाएँगे। पक्का?'))return;S.notes=S.notes.filter(n=>n!==N());if(!S.notes.length)S.notes.push(mkNote(''));S.cur.n=S.notes[0].id;S.cur.p=S.notes[0].pages[0].id;renderAll();save();say('नोट हटाया')};
+$('#mv').onchange=e=>{N().folder=e.target.value||null;save();renderSide();say('Note moved to folder')};
+$('#dupN').onclick=()=>{const c=JSON.parse(JSON.stringify(N()));c.id=uid();c.title=(c.title||'Untitled')+' copy';c.upd=Date.now();c.pages.forEach(p=>p.id=uid());S.notes.push(c);S.cur.n=c.id;S.cur.p=c.pages[0].id;renderAll();save();say('Copy made')};
+$('#delN').onclick=()=>{if(!confirm('This note and all its pages will be deleted forever. Sure?'))return;S.notes=S.notes.filter(n=>n!==N());if(!S.notes.length)S.notes.push(mkNote(''));S.cur.n=S.notes[0].id;S.cur.p=S.notes[0].pages[0].id;renderAll();save();say('Note deleted')};
 const closeMenu=()=>{$('#side').classList.remove('open');$('#menu').setAttribute('aria-expanded','false')};
 $('#menu').onclick=()=>{const o=$('#side').classList.toggle('open');$('#menu').setAttribute('aria-expanded',o)};
 function theme(){document.documentElement.dataset.theme=S.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}
@@ -174,10 +174,10 @@ $('#theme').onclick=()=>{S.theme=document.documentElement.dataset.theme==='dark'
 
 // pages panel
 function renderPages(keep){const n=N();
- $('#pages').innerHTML=n.pages.map((p,i)=>{const th=p.type==='text'?esc(strip(p.html).trim().slice(0,70)):p.type==='draw'?(p.base||p.ink?`<img alt="" src="${p.ink||p.base}">`:''):`फ्रीफ़ॉर्म · ${p.items.length} आइटम`;
-  return `<button class="b pg" data-p="${p.id}" aria-current="${p.id===S.cur.p}"><div class="th" aria-hidden="true">${th}</div>${i+1}. ${esc(p.title||{text:'लिखित',draw:'चित्र',free:'फ्रीफ़ॉर्म'}[p.type])}</button>`}).join('')+
- '<div style="display:flex;flex-wrap:wrap;gap:4px"><button class="b" data-add="text" aria-label="नया लिखित पेज">＋ लिखित</button><button class="b" data-add="draw" aria-label="नया चित्र पेज">＋ चित्र</button><button class="b" data-add="free" aria-label="नया फ्रीफ़ॉर्म पेज">＋ फ्री</button></div>'+
- '<div style="display:flex;flex-wrap:wrap;gap:4px"><button class="b" data-a="up" aria-label="पेज ऊपर">↑</button><button class="b" data-a="dn" aria-label="पेज नीचे">↓</button><button class="b" data-a="dup" aria-label="पेज की कॉपी">⎘</button><button class="b" data-a="ren" aria-label="पेज का नाम बदलो">✎</button><button class="b" data-a="del" aria-label="पेज हटाओ">🗑</button></div>';
+ $('#pages').innerHTML='<div style="display:flex;flex-wrap:wrap;gap:4px"><button class="b" data-add="text" aria-label="New text page">＋ Text</button><button class="b" data-add="draw" aria-label="New drawing page">＋ Drawing</button><button class="b" data-add="free" aria-label="New board page">＋ Board</button></div>'+n.pages.map((p,i)=>{const th=p.type==='text'?esc(strip(p.html).trim().slice(0,70)):p.type==='draw'?(p.base||p.ink?`<img alt="" src="${p.ink||p.base}">`:''):`Board · ${p.items.length} item`;
+  return `<button class="b pg" data-p="${p.id}" aria-current="${p.id===S.cur.p}"><div class="th" aria-hidden="true">${th}</div>${i+1}. ${esc(p.title||{text:'Text',draw:'Drawing',free:'Board'}[p.type])}</button>`}).join('')+
+ 
+ '<div style="display:flex;flex-wrap:wrap;gap:4px"><button class="b" data-a="up" aria-label="Move page up">↑</button><button class="b" data-a="dn" aria-label="Move page down">↓</button><button class="b" data-a="dup" aria-label="Duplicate page">⎘</button><button class="b" data-a="ren" aria-label="Rename page">✎</button><button class="b" data-a="del" aria-label="Delete page">🗑</button></div>';
  if(keep){}}
 $('#pages').onclick=e=>{const n=N(),i=n.pages.findIndex(p=>p.id===S.cur.p),b=e.target.closest('button');if(!b)return;
  if(b.dataset.p){S.cur.p=b.dataset.p;renderPages();renderStage();save();return}
@@ -186,46 +186,46 @@ $('#pages').onclick=e=>{const n=N(),i=n.pages.findIndex(p=>p.id===S.cur.p),b=e.t
  if(a==='up'&&i>0)[pg[i-1],pg[i]]=[pg[i],pg[i-1]];
  else if(a==='dn'&&i<pg.length-1)[pg[i+1],pg[i]]=[pg[i],pg[i+1]];
  else if(a==='dup'){const c=JSON.parse(JSON.stringify(pg[i]));c.id=uid();pg.splice(i+1,0,c);S.cur.p=c.id;renderStage()}
- else if(a==='ren'){const v=prompt('पेज का नाम',pg[i].title);if(v!==null)pg[i].title=v.trim()}
- else if(a==='del'){if(pg.length<2){say('आख़िरी पेज नहीं हटा सकते');return}if(!confirm('यह पेज हटाओ?'))return;pg.splice(i,1);S.cur.p=pg[Math.max(0,i-1)].id;renderStage()}
+ else if(a==='ren'){const v=prompt('Page name',pg[i].title);if(v!==null)pg[i].title=v.trim()}
+ else if(a==='del'){if(pg.length<2){say('Cannot delete the last page');return}if(!confirm('Delete this page?'))return;pg.splice(i,1);S.cur.p=pg[Math.max(0,i-1)].id;renderStage()}
  touch();save();renderPages();const c=$('.pg[aria-current=true]');if(c)c.focus()};
-function addPage(t){const n=N(),i=n.pages.findIndex(p=>p.id===S.cur.p),p=mkPage(t);n.pages.splice(i+1,0,p);S.cur.p=p.id;touch();save();renderPages();renderStage();say('नया पेज जुड़ा')}
+function addPage(t){const n=N(),i=n.pages.findIndex(p=>p.id===S.cur.p),p=mkPage(t);n.pages.splice(i+1,0,p);S.cur.p=p.id;touch();save();renderPages();renderStage();say('Page added')}
 
 // colours / palette
 function renderPal(){const sw=[];for(let h=0;h<360;h+=30)[30,50,70].forEach(l=>sw.push(hsl(h,75,l)));['#000000','#555555','#AAAAAA','#FFFFFF'].forEach(c=>sw.push(c));
- const mk=c=>`<button class="cs" data-c="${c}" style="background:${c}" aria-label="रंग ${c}"></button>`;
- $('#pal').innerHTML=`<b>रंग</b><div class="sw">${sw.map(mk).join('')}</div><b>मेरे रंग</b><div class="sw">${S.colors.map(mk).join('')||'<small>खाली</small>'}</div><div style="display:flex;gap:8px;align-items:center"><label>कोई भी रंग <input type="color" id="nat" value="${col}"></label><button class="b" id="addCol">पैलेट में जोड़ो</button></div>`;
+ const mk=c=>`<button class="cs" data-c="${c}" style="background:${c}" aria-label="Colour ${c}"></button>`;
+ $('#pal').innerHTML=`<b>Colour</b><div class="sw">${sw.map(mk).join('')}</div><b>My colours</b><div class="sw">${S.colors.map(mk).join('')||'<small>empty</small>'}</div><div style="display:flex;gap:8px;align-items:center"><label>Any colour <input type="color" id="nat" value="${col}"></label><button class="b" id="addCol">Add to palette</button></div>`;
  $('#nat').oninput=e=>setColor(e.target.value)}
-function closePal(){$('#pal').classList.remove('on');const b=$('#tools [aria-label="रंग चुनो"]');if(b)b.setAttribute('aria-expanded',false)}
-document.addEventListener('pointerdown',e=>{if(!e.target.closest('#pal,[aria-label="रंग चुनो"]'))closePal()},true);
+function closePal(){$('#pal').classList.remove('on');const b=$('#tools [aria-label="Pick colour"]');if(b)b.setAttribute('aria-expanded',false)}
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#pal,[aria-label="Pick colour"]'))closePal()},true);
 function hsl(h,s,l){s/=100;l/=100;const a=s*Math.min(l,1-l),f=n=>{const k=(n+h/30)%12;return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1)))).toString(16).padStart(2,'0')};return'#'+f(0)+f(8)+f(4)}
 $('#pal').onclick=e=>{const c=e.target.dataset.c;if(c){setColor(c);closePal()}if(e.target.id==='addCol'&&!S.colors.includes(col)){S.colors.push(col);save();renderPal()}};
 function setColor(c){col=c;const d=$('#colDot');if(d)d.style.background=c;const p=P();
- if(p.type==='text')ex('foreColor',c);else if(FA.recolor)FA.recolor(c);say('रंग '+c)}
+ if(p.type==='text')ex('foreColor',c);else if(FA.recolor)FA.recolor(c);say('Colour '+c)}
 
 // toolbar
 const B=(l,t,fn,tool)=>{const b=el('button','b');b.type='button';b.innerHTML=l;b.title=t;b.setAttribute('aria-label',t);b.onclick=fn;if(tool){b.dataset.t=tool;b.setAttribute('aria-pressed',false)}return b};
 const SEL=(lab,opts,fn)=>{const s=el('select');s.setAttribute('aria-label',lab);s.innerHTML=`<option value="">${lab}</option>`+opts.map(([v,t])=>`<option value="${v}">${t}</option>`).join('');s.onchange=()=>{if(s.value)fn(s.value);s.value=''};return s};
-function colorBtn(){const b=B('<span id="colDot" style="display:inline-block;width:18px;height:18px;border-radius:50%;border:2px solid #0007;vertical-align:middle;background:'+col+'"></span> रंग','रंग चुनो',()=>{const o=$('#pal').classList.toggle('on');b.setAttribute('aria-expanded',o)});b.setAttribute('aria-expanded',false);return b}
-function setTool(t){const p=P();(p.type==='draw'?T:F).tool=t;F.from=null;document.querySelectorAll('#tools [data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));if(p.type==='free')say('औज़ार: '+t)}
+function colorBtn(){const b=B('<span id="colDot" style="display:inline-block;width:18px;height:18px;border-radius:50%;border:2px solid #0007;vertical-align:middle;background:'+col+'"></span> Colour','Pick colour',()=>{const o=$('#pal').classList.toggle('on');b.setAttribute('aria-expanded',o)});b.setAttribute('aria-expanded',false);return b}
+function setTool(t){const p=P();(p.type==='draw'?T:F).tool=t;F.from=null;document.querySelectorAll('#tools [data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));if(p.type==='free')say('Tool: '+t)}
 function renderTools(p){const t=$('#tools');t.innerHTML='';$('#pal').classList.remove('on');
- if(p.type==='text')t.append(B('H1','शीर्षक',()=>ex('formatBlock','<h1>')),B('H2','उप-शीर्षक',()=>ex('formatBlock','<h2>')),B('¶','सामान्य पाठ',()=>ex('formatBlock','<p>')),
-  B('<b>B</b>','मोटा',()=>ex('bold')),B('<i>I</i>','तिरछा',()=>ex('italic')),B('<u>U</u>','रेखांकित',()=>ex('underline')),
-  B('•','बुलेट सूची',()=>ex('insertUnorderedList')),B('1.','क्रमांकित सूची',()=>ex('insertOrderedList')),
-  B('☑','चेकलिस्ट',()=>ex('insertHTML','<div class="ck"><input type="checkbox" aria-label="पूरा हुआ">&nbsp;</div>')),
-  SEL('फ़ॉन्ट',[['Georgia','सेरिफ़'],['Arial','सैंस'],['Courier New','मोनोस्पेस'],['Noto Serif Devanagari','देवनागरी'],['Brush Script MT','हस्तलिपि']],v=>ex('fontName',v)),
-  SEL('साइज़',[[2,'छोटा'],[3,'सामान्य'],[4,'मध्यम'],[5,'बड़ा'],[6,'और बड़ा'],[7,'विशाल']],v=>ex('fontSize',v)),
-  colorBtn(),B('🖍','हाईलाइट',()=>ex('hiliteColor','#FFE066')),B('⌫🖍','हाईलाइट हटाओ',()=>ex('hiliteColor','transparent')),
-  B('🔗','लिंक',()=>{const u=prompt('लिंक');if(u)ex('createLink',/^(https?:|mailto:)/.test(u)?u:'https://'+u)}),
-  B('▦','तालिका',()=>{const m=/(\d+)\D+(\d+)/.exec(prompt('पंक्ति × कॉलम','3x3')||'');if(!m)return;const r=Math.min(+m[1],20),c=Math.min(+m[2],10);ex('insertHTML','<table>'+('<tr>'+'<td><br></td>'.repeat(c)+'</tr>').repeat(r)+'</table><p><br></p>')}),
-  B('🖼','चित्र जोड़ो',()=>pickImg(o=>ex('insertHTML','<p><img src="'+o.src+'" alt="फ़ोटो" style="width:100%"></p><p><br></p>'))));
- else if(p.type==='draw'){[['pen','✒️ पेन'],['hi','🖍 हाईलाइटर'],['eraser','⌫ इरेज़र'],['type','🔤 टाइप'],['white','⬜ वाइटनर'],['fix','📝 PDF शब्द बदलो'],['move','✂️ चुनो-खिसकाओ'],['line','╱ लाइन'],['arrow','➝ तीर'],['rect','▭ चौकोर'],['ellipse','◯ गोला'],['diamond','◇ डायमंड']].forEach(([k,l])=>t.append(B(l,l.slice(2),()=>setTool(k),k)));
-  const r=el('label');r.innerHTML='मोटाई <input type="range" min="1" max="30" value="'+T.size+'">';r.firstElementChild?.remove;r.querySelector('input').oninput=e=>T.size=+e.target.value;
-  const fb=B(fingerDraw?'☝ उंगली: ड्रॉ':'✋ उंगली: स्क्रॉल','उंगली से स्क्रॉल या ड्रॉ बदलो',()=>{fingerDraw=!fingerDraw;fb.innerHTML=fingerDraw?'☝ उंगली: ड्रॉ':'✋ उंगली: स्क्रॉल'});
-   t.append(fb,r,colorBtn(),SEL('पेज का बैकग्राउंड',[['blank','सादा'],['grid','ग्रिड'],['ruled','रूल वाला']],v=>{p.bg=v;renderStage();save()}),B('साफ़','स्याही साफ़ करो',()=>{if(!confirm('इस पेज की स्याही साफ़ करो?'))return;p.ink='';renderStage();commit(p)}));
+ if(p.type==='text')t.append(B('H1','Title',()=>ex('formatBlock','<h1>')),B('H2','Subheading',()=>ex('formatBlock','<h2>')),B('¶','Normal text',()=>ex('formatBlock','<p>')),
+  B('<b>B</b>','Bold',()=>ex('bold')),B('<i>I</i>','Italic',()=>ex('italic')),B('<u>U</u>','Underline',()=>ex('underline')),
+  B('•','Bullet list',()=>ex('insertUnorderedList')),B('1.','Numbered list',()=>ex('insertOrderedList')),
+  B('☑','Checklist',()=>ex('insertHTML','<div class="ck"><input type="checkbox" aria-label="Done">&nbsp;</div>')),
+  SEL('Font',[['Georgia','Serif'],['Arial','Sans'],['Courier New','Monospace'],['Noto Serif Devanagari','Devanagari'],['Brush Script MT','Handwriting']],v=>ex('fontName',v)),
+  SEL('Size',[[2,'Small'],[3,'Normal'],[4,'Medium'],[5,'Large'],[6,'Larger'],[7,'Huge']],v=>ex('fontSize',v)),
+  colorBtn(),B('🖍','Highlight',()=>ex('hiliteColor','#FFE066')),B('⌫🖍','Remove highlight',()=>ex('hiliteColor','transparent')),
+  B('🔗','Link',()=>{const u=prompt('Link');if(u)ex('createLink',/^(https?:|mailto:)/.test(u)?u:'https://'+u)}),
+  B('▦','Table',()=>{const m=/(\d+)\D+(\d+)/.exec(prompt('Rows x columns','3x3')||'');if(!m)return;const r=Math.min(+m[1],20),c=Math.min(+m[2],10);ex('insertHTML','<table>'+('<tr>'+'<td><br></td>'.repeat(c)+'</tr>').repeat(r)+'</table><p><br></p>')}),
+  B('🖼','Add image',()=>pickImg(o=>ex('insertHTML','<p><img src="'+o.src+'" alt="Photo" style="width:100%"></p><p><br></p>'))));
+ else if(p.type==='draw'){[['pen','✒️ Pen'],['hi','🖍 Highlighter'],['eraser','⌫ Eraser'],['type','🔤 Type'],['white','⬜ Whitener'],['fix','📝 PDF Edit words'],['move','✂️ Select and move'],['line','╱ Line'],['arrow','➝ Arrow'],['rect','▭ Box'],['ellipse','◯ Circle'],['diamond','◇ Diamond']].forEach(([k,l])=>t.append(B(l,l.slice(2),()=>setTool(k),k)));
+  const r=el('label');r.innerHTML='Thickness <input type="range" min="1" max="30" value="'+T.size+'">';r.firstElementChild?.remove;r.querySelector('input').oninput=e=>T.size=+e.target.value;
+  const fb=B(fingerDraw?'☝ Finger: draw':'✋ Finger: scroll','Switch finger between scroll and draw',()=>{fingerDraw=!fingerDraw;fb.innerHTML=fingerDraw?'☝ Finger: draw':'✋ Finger: scroll'});
+   t.append(fb,r,colorBtn(),SEL('Page background',[['blank','Plain'],['grid','Grid'],['ruled','Ruled']],v=>{p.bg=v;renderStage();save()}),B('Clear','Clear ink',()=>{if(!confirm('Clear ink on this page?'))return;p.ink='';renderStage();commit(p)}));
   setTool(T.tool)}
- else{[['select','↖ चुनो'],['text','T लिखो'],['rect','▭ चौकोर'],['ellipse','◯ गोला'],['diamond','◇ डायमंड'],['connect','↔ जोड़ो']].forEach(([k,l])=>t.append(B(l,l.slice(2),()=>setTool(k),k)));
-  t.append(B('🖼','चित्र जोड़ो',()=>pickImg(o=>FA.img(o))),B('🗑','चुना हुआ हटाओ',()=>FA.del()),colorBtn(),B('−','ज़ूम कम',()=>FA.zoom(.8)),B('<span id="zl">100%</span>','ज़ूम रीसेट',()=>FA.reset()),B('+','ज़ूम ज़्यादा',()=>FA.zoom(1.25)));setTool(F.tool)}
+ else{[['select','↖ Select'],['text','T Write'],['rect','▭ Box'],['ellipse','◯ Circle'],['diamond','◇ Diamond'],['connect','↔ Connect']].forEach(([k,l])=>t.append(B(l,l.slice(2),()=>setTool(k),k)));
+  t.append(B('🖼','Add image',()=>pickImg(o=>FA.img(o))),B('🗑','Delete selected',()=>FA.del()),colorBtn(),B('−','Zoom out',()=>FA.zoom(.8)),B('<span id="zl">100%</span>','Reset zoom',()=>FA.reset()),B('+','Zoom in',()=>FA.zoom(1.25)));setTool(F.tool)}
 }
 $('#tools').addEventListener('mousedown',e=>{if(e.target.closest('button'))e.preventDefault()});
 function pickImg(cb){const i=$('#imgIn');i.onchange=async()=>{const f=i.files[0];i.value='';if(f)cb(await readImg(f,1000))};i.click()}
@@ -235,40 +235,40 @@ function ex(c,v){const ed=$('#ed');if(!ed)return;ed.focus();if(rng){const s=getS
 
 
 // mode switch: opens the nearest page of that type, else makes one
-function renderModes(){const p=P();$('#modes').innerHTML=[['text','⌨️ टाइप'],['draw','✍️ हाथ से'],['free','🧩 बोर्ड']].map(([t,l])=>`<button class="b" data-m="${t}" aria-pressed="${p.type==='text'&&inking?t==='draw':p.type===t}">${l}</button>`).join('')}
+function renderModes(){const p=P();$('#modes').innerHTML=[['text','⌨️ Type'],['draw','✍️ Draw'],['free','🧩 Board']].map(([t,l])=>`<button class="b" data-m="${t}" aria-pressed="${p.type==='text'&&inking?t==='draw':p.type===t}">${l}</button>`).join('')}
 $('#modes').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const cur=P();if(cur.type==='text'&&b.dataset.m!=='free'){inking=b.dataset.m==='draw';renderStage();return}if(b.dataset.m===cur.type)return;inking=false;const f=N().pages.find(p=>p.type===b.dataset.m);if(f){S.cur.p=f.id;renderPages();renderStage();save()}else addPage(b.dataset.m)};
 
 // photos: keyboard delete never removes them; only the 🗑 button does
 const ib=el('div');ib.id='ib';document.body.append(ib);let pic=null;
 const sync=()=>{const ed=$('#ed');if(!ed)return;P().html=ed.innerHTML.replace(/ class="on"/g,'');touch();save();commit(P());count()};
 const hidePic=()=>{if(pic)pic.classList.remove('on');pic=null;ib.style.display='none'};
-[['छोटा',i=>i.style.width='35%'],['आधा',i=>i.style.width='60%'],['पूरा',i=>i.style.width='100%'],['⇤',i=>i.style.cssText+=';display:block;margin:8px auto 8px 0'],['↔',i=>i.style.cssText+=';display:block;margin:8px auto'],['⇥',i=>i.style.cssText+=';display:block;margin:8px 0 8px auto'],['🗑 हटाओ',i=>i.remove()]].forEach(([l,fn])=>{const b=el('button','b');b.textContent=l;b.onclick=()=>{if(!pic)return;const i=pic;hidePic();fn(i);sync()};ib.append(b)});
-function count(){const ed=$('#ed'),w=$('#wc');if(ed&&w){const t=ed.innerText.trim();w.textContent=(t?t.split(/\s+/).length:0)+' शब्द · '+t.length+' अक्षर'}}
+[['Small',i=>i.style.width='35%'],['Half',i=>i.style.width='60%'],['Full',i=>i.style.width='100%'],['⇤',i=>i.style.cssText+=';display:block;margin:8px auto 8px 0'],['↔',i=>i.style.cssText+=';display:block;margin:8px auto'],['⇥',i=>i.style.cssText+=';display:block;margin:8px 0 8px auto'],['🗑 Remove',i=>i.remove()]].forEach(([l,fn])=>{const b=el('button','b');b.textContent=l;b.onclick=()=>{if(!pic)return;const i=pic;hidePic();fn(i);sync()};ib.append(b)});
+function count(){const ed=$('#ed'),w=$('#wc');if(ed&&w){const t=ed.innerText.trim();w.textContent=(t?t.split(/\s+/).length:0)+' words · '+t.length+' characters'}}
 function guard(ed){let before=[],keep=false;
  ed.addEventListener('beforeinput',e=>{keep=e.inputType.startsWith('delete');before=[...ed.querySelectorAll('img')]});
- ed.addEventListener('input',()=>{if(keep){const lost=before.filter(i=>!ed.contains(i)),sel=getSelection();if(lost.length&&sel.rangeCount){const r=sel.getRangeAt(0);lost.reverse().forEach(i=>r.insertNode(i));r.collapse(false);sel.removeAllRanges();sel.addRange(r);P().html=ed.innerHTML;save();say('फ़ोटो हटाने के लिए उस पर टैप करो')}}keep=false;count()});
+ ed.addEventListener('input',()=>{if(keep){const lost=before.filter(i=>!ed.contains(i)),sel=getSelection();if(lost.length&&sel.rangeCount){const r=sel.getRangeAt(0);lost.reverse().forEach(i=>r.insertNode(i));r.collapse(false);sel.removeAllRanges();sel.addRange(r);P().html=ed.innerHTML;save();say('Tap the photo to remove it')}}keep=false;count()});
  ed.addEventListener('click',e=>{hidePic();if(e.target.tagName==='IMG'){pic=e.target;pic.classList.add('on');ib.style.display='flex';ed.blur()}})}
-function findReplace(){const a=prompt('क्या खोजें?');if(!a)return;const b=prompt('किससे बदलें?');if(b===null)return;const w=document.createTreeWalker($('#ed'),NodeFilter.SHOW_TEXT);let n,c=0;while(n=w.nextNode()){const x=n.data.split(a);if(x.length>1){c+=x.length-1;n.data=x.join(b)}}sync();say(c+' जगह बदला')}
+function findReplace(){const a=prompt('Find what?');if(!a)return;const b=prompt('Replace with?');if(b===null)return;const w=document.createTreeWalker($('#ed'),NodeFilter.SHOW_TEXT);let n,c=0;while(n=w.nextNode()){const x=n.data.split(a);if(x.length>1){c+=x.length-1;n.data=x.join(b)}}sync();say(c+' places replaced')}
 function saveWord(){const h='<html><head><meta charset="utf-8"></head><body>'+$('#ed').innerHTML+'</body></html>',a=el('a');a.href=URL.createObjectURL(new Blob(['\ufeff',h],{type:'application/msword'}));a.download=(N().title||'note')+'.doc';a.click()}
-function extraTools(t){const s=el('span','sep');t.append(s,B('⇤','बाएँ',()=>ex('justifyLeft')),B('↔','बीच में',()=>ex('justifyCenter')),B('⇥','दाएँ',()=>ex('justifyRight')),B('☰','बराबर',()=>ex('justifyFull')),B('<s>S</s>','काटो',()=>ex('strikeThrough')),B('→|','इंडेंट बढ़ाओ',()=>ex('indent')),B('|←','इंडेंट घटाओ',()=>ex('outdent')),B('Tx','फ़ॉर्मैट साफ़',()=>ex('removeFormat')),B('🔍 बदलो','खोजो और बदलो',findReplace),B('📄 Word','Word फ़ाइल सेव करो',saveWord));
- const img=t.querySelector('[aria-label="चित्र जोड़ो"]');img.innerHTML='🖼 फ़ोटो';t.prepend(img)}
+function extraTools(t){const s=el('span','sep');t.append(s,B('⇤','Align left',()=>ex('justifyLeft')),B('↔','Center',()=>ex('justifyCenter')),B('⇥','Align right',()=>ex('justifyRight')),B('☰','Justify',()=>ex('justifyFull')),B('<s>S</s>','Strikethrough',()=>ex('strikeThrough')),B('→|','Increase indent',()=>ex('indent')),B('|←','Decrease indent',()=>ex('outdent')),B('Tx','Clear format',()=>ex('removeFormat')),B('🔍 Replace','Find and replace',findReplace),B('📄 Word','Word Save file',saveWord));
+ const img=t.querySelector('[aria-label="Add image"]');img.innerHTML='🖼 Photo';t.prepend(img)}
 
 
 // download PDF, clear all, backup, zoom
 const loadImg=src=>new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.src=src});
 async function shot(html,p){const d=el('div');d.style.cssText='position:fixed;left:-9999px;top:0;width:'+(p.ow||794)+'px;background:#fff;color:#111';d.innerHTML=html;const pa=d.querySelector('.paper');let ov;if(p.over&&pa){ov=await loadImg(p.over);pa.style.margin='0';pa.style.borderRadius='0';pa.style.boxShadow='none';pa.style.minHeight=ov.height*p.ow/ov.width+'px'}document.body.append(d);try{const c=await html2canvas(d,{backgroundColor:'#fff',scale:1.5});if(ov){const k=c.getContext('2d');k.setTransform(1,0,0,1,0,0);k.drawImage(ov,0,0,ov.width,ov.height,0,0,c.width,ov.height*c.width/ov.width)}return c}finally{d.remove()}}
-async function downloadPdf(){if(!window.jspdf||!window.html2canvas){alert('PDF के लिए एक बार इंटरनेट चालू करके ऐप दोबारा खोलो');return}
- try{say('PDF बन रही है…');let doc;let no=0;const put=c=>{if(S.num){const k=c.getContext('2d');k.save();k.globalCompositeOperation='source-over';k.fillStyle='#555';k.textAlign='center';k.font=Math.round(c.width/55)+'px sans-serif';k.fillText(N().title||'',c.width/2,c.width/40);k.fillText(String(++no),c.width/2,c.height-c.width/60);k.restore()}const w=595,h=w*c.height/c.width,o=h>w?'p':'l';if(!doc)doc=new jspdf.jsPDF({unit:'pt',format:[w,h],orientation:o});else doc.addPage([w,h],o);doc.addImage(c.toDataURL('image/jpeg',.85),'JPEG',0,0,w,h)};
+async function downloadPdf(){if(!window.jspdf||!window.html2canvas){alert('PDF needs internet once. Turn it on and reopen the app');return}
+ try{say('PDF is being made…');let doc;let no=0;const put=c=>{if(S.num){const k=c.getContext('2d');k.save();k.globalCompositeOperation='source-over';k.fillStyle='#555';k.textAlign='center';k.font=Math.round(c.width/55)+'px sans-serif';k.fillText(N().title||'',c.width/2,c.width/40);k.fillText(String(++no),c.width/2,c.height-c.width/60);k.restore()}const w=595,h=w*c.height/c.width,o=h>w?'p':'l';if(!doc)doc=new jspdf.jsPDF({unit:'pt',format:[w,h],orientation:o});else doc.addPage([w,h],o);doc.addImage(c.toDataURL('image/jpeg',.85),'JPEG',0,0,w,h)};
   buildPrint();const parts=[...$('#printRoot').querySelectorAll('.pp')].map(d=>d.innerHTML);$('#printRoot').innerHTML='';
   for(const[i,p]of N().pages.entries()){
    if(p.type==='draw'){const c=el('canvas');c.width=p.w;c.height=p.h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,p.w,p.h);for(const src of[p.base,p.ink])if(src)x.drawImage(await loadImg(src),0,0,p.w,p.h);put(c)}
    else{const c=await shot(parts[i],p),H=Math.round(c.width*1.414);for(let y=0;y<c.height;y+=H){const q=el('canvas');q.width=c.width;q.height=H;const x=q.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,q.width,H);x.drawImage(c,0,-y);put(q)}}}
-  doc.save((N().title||'note')+'.pdf');say('PDF डाउनलोड हुई')}catch(e){alert('PDF नहीं बनी: '+e.message)}}
-$('#expPdf').textContent='⬇ PDF';$('#expPdf').onclick=downloadPdf;$('#impPdf').textContent='📂 PDF खोलो';
-function clearAll(){if(!confirm('इस नोट के सारे पेज की हाथ की लिखाई मिटानी है? (टाइप किया हुआ और PDF बना रहेगा)'))return;N().pages.forEach(p=>{if(p.over){hist(p);p.over='';commit(p)}if(p.type==='draw'){hist(p);p.ink='';commit(p)}});renderStage();save()}
+  doc.save((N().title||'note')+'.pdf');say('PDF downloaded')}catch(e){alert('PDF failed: '+e.message)}}
+$('#expPdf').textContent='⬇ PDF';$('#expPdf').onclick=downloadPdf;$('#impPdf').textContent='📂 Open PDF';
+function clearAll(){if(!confirm('Erase handwriting on all pages of this note? (Typed text and PDF stay)'))return;N().pages.forEach(p=>{if(p.over){hist(p);p.over='';commit(p)}if(p.type==='draw'){hist(p);p.ink='';commit(p)}});renderStage();save()}
 let zm=1;function zoomSheet(f){zm=clamp(zm*f,1,3);const s=$('.sheet');if(s){s.style.width=zm*100+'%';s.style.maxWidth='none';s.style.margin='0'}}
-const tb=$('[role=toolbar]');[B('💾 बैकअप','सारे नोट का बैकअप',()=>{const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='notes-backup.json';a.click()}),B('♻ वापस लाओ','बैकअप से वापस लाओ',()=>{const i=el('input');i.type='file';i.onchange=async()=>{try{const d=JSON.parse(await i.files[0].text());if(!d.notes.length||!d.cur)throw 0;if(!confirm('अभी के सारे नोट बैकअप से बदल जाएँगे। पक्का?'))return;S=d;renderAll();save()}catch(e){alert('यह सही बैकअप फ़ाइल नहीं है')}};i.click()})].forEach(b=>tb.append(b));
-tb.append(B('# पेज नंबर','PDF में पेज नंबर और शीर्षक',()=>{S.num=!S.num;save();alert(S.num?'PDF में पेज नंबर और शीर्षक आएँगे':'पेज नंबर बंद')}));
+const tb=$('[role=toolbar]');[B('💾 Backup','Back up all notes',()=>{const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='notes-backup.json';a.click()}),B('♻ Restore','Restore from backup',()=>{const i=el('input');i.type='file';i.onchange=async()=>{try{const d=JSON.parse(await i.files[0].text());if(!d.notes.length||!d.cur)throw 0;if(!confirm('All current notes will be replaced by the backup. Sure?'))return;S=d;renderAll();save()}catch(e){alert('Not a valid backup file')}};i.click()})].forEach(b=>tb.append(b));
+tb.append(B('# Page numbers','Page numbers and title in PDF',()=>{S.num=!S.num;save();alert(S.num?'PDF will include page numbers and title':'Page numbers off')}));
 tb.insertBefore($('#impPdf'),$('#title').nextSibling);tb.insertBefore($('#expPdf'),$('#impPdf').nextSibling);
 
 // remove opened PDFs: this one, or all, with undo
@@ -279,18 +279,18 @@ function dropPdf(test){const n=N();gone={id:n.id,pages:n.pages.slice(),cur:S.cur
 function undoDrop(){const n=S.notes.find(x=>x.id===gone.id);if(n){const added=n.pages.filter(p=>!gone.pages.includes(p)&&(p.html||p.ink||p.over||p.items.length));n.pages=gone.pages.concat(added);S.cur.n=n.id;S.cur.p=gone.cur;save();renderAll()}gone=null}
 function pdfMenu(){pm.innerHTML='';const add=(l,fn)=>{const b=el('button','b');b.textContent=l;b.onclick=()=>{pm.style.display='none';if(fn)fn()};pm.append(b)};
  const all=N().pages.filter(pdfName),cur=pdfName(P()),names=new Set(all.map(pdfName));
- if(cur&&names.size>1)add('सिर्फ़ यह PDF हटाओ ('+cur+')',()=>dropPdf(p=>pdfName(p)===cur));
- if(all.length)add('🗑 खुली PDF पूरी हटाओ ('+all.length+' पेज, उस पर लिखा भी)',()=>dropPdf(()=>true));
- if(gone)add('↩ PDF undo करो',undoDrop);
- if(!all.length&&!gone){const t=el('div');t.textContent='इस नोट में कोई PDF नहीं है।';pm.append(t)}
- add('बंद करो');pm.style.display='flex'}
-$('#impPdf').after(B('✖ PDF हटाओ','खुली PDF हटाओ',pdfMenu));
-function drawTools(t){t.append(B('🧹 सारे पेज साफ़','सारे पेज साफ़ करो',clearAll),B('🔍＋','बड़ा करो',()=>zoomSheet(1.4)),B('🔍－','छोटा करो',()=>zoomSheet(1/1.4)))}
+ if(cur&&names.size>1)add('Remove only this PDF ('+cur+')',()=>dropPdf(p=>pdfName(p)===cur));
+ if(all.length)add('🗑 Remove all opened PDFs ('+all.length+' pages, including writing on them)',()=>dropPdf(()=>true));
+ if(gone)add('↩ Undo PDF removal',undoDrop);
+ if(!all.length&&!gone){const t=el('div');t.textContent='This note has no PDF.';pm.append(t)}
+ add('Close');pm.style.display='flex'}
+$('#impPdf').after(B('✖ Remove PDF','Remove opened PDF',pdfMenu));
+function drawTools(t){t.append(B('🧹 Clear all pages','Clear all pages',clearAll),B('🔍＋','Zoom in',()=>zoomSheet(1.4)),B('🔍－','Zoom out',()=>zoomSheet(1/1.4)))}
 
 
 function fixText(x,p,[u,w],c){const t=(p.txt||[]).find(([a,b,wd,h])=>u>=a&&u<=a+wd&&w>=b-4&&w<=b+h+6);
- if(!t){alert(p.txt&&p.txt.length?'किसी शब्द/लाइन पर ठीक से टैप करो':'इस पेज में बदलने लायक text नहीं है (scan हो सकता है, या PDF दोबारा खोलो)');return}
- const v=prompt('नया text',t[4]);if(v===null)return;const[a,b,wd,h]=t;x.globalCompositeOperation='source-over';x.globalAlpha=1;x.fillStyle='#fff';x.fillRect(a-2,b-3,wd+4,h*1.35+3);x.fillStyle='#111';x.font=h+'px sans-serif';x.textBaseline='alphabetic';x.fillText(v,a,b+h);t[4]=v;p.ink=c.toDataURL();commit(p)}
+ if(!t){alert(p.txt&&p.txt.length?'Tap directly on a word or line':'No editable text here (it may be a scan, or open the PDF again)');return}
+ const v=prompt('New text',t[4]);if(v===null)return;const[a,b,wd,h]=t;x.globalCompositeOperation='source-over';x.globalAlpha=1;x.fillStyle='#fff';x.fillRect(a-2,b-3,wd+4,h*1.35+3);x.fillStyle='#111';x.font=h+'px sans-serif';x.textBaseline='alphabetic';x.fillText(v,a,b+h);t[4]=v;p.ink=c.toDataURL();commit(p)}
 let pick=null;
 function moveSel(e,c,x,p,pt){const sh=c.parentNode,[u,w]=pt(e);c.setPointerCapture(e.pointerId);
  const show=(a,b,wd,h)=>{let d=sh.querySelector('.mq');if(!d){d=el('div','mq');d.style.cssText='position:absolute;border:2px dashed #0A5FD6;pointer-events:none';sh.append(d)}Object.assign(d.style,{left:a/p.w*100+'%',top:b/p.h*100+'%',width:wd/p.w*100+'%',height:h/p.h*100+'%'})};
@@ -300,8 +300,8 @@ function moveSel(e,c,x,p,pt){const sh=c.parentNode,[u,w]=pt(e);c.setPointerCaptu
   c.onpointermove=m=>{const[a,b]=pt(m);nx=k.x+a-u;ny=k.y+b-w;draw()};c.onpointerup=c.onpointercancel=()=>{c.onpointermove=c.onpointerup=null;pick=null;sh.querySelector('.mq')?.remove();p.ink=c.toDataURL();commit(p);renderStage()}}
  else{let r=null;c.onpointermove=m=>{const[a,b]=pt(m);r={c,x:Math.round(Math.min(a,u)),y:Math.round(Math.min(b,w)),w:Math.round(Math.abs(a-u)),h:Math.round(Math.abs(b-w))};show(r.x,r.y,r.w,r.h)};
   c.onpointerup=c.onpointercancel=()=>{c.onpointermove=c.onpointerup=null;pick=r&&r.w>5&&r.h>5?r:null}}}
-function voice(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){alert('इस ब्राउज़र में बोलकर लिखना नहीं चलता। Chrome में खोलो, या कीबोर्ड का 🎤 दबाओ।');return}
- const r=new R();r.lang='hi-IN';r.onresult=e=>ex('insertText',e.results[0][0].transcript+' ');r.onerror=()=>alert('आवाज़ नहीं मिली। माइक की अनुमति और इंटरनेट जाँचो।');r.start();say('बोलो')}
+function voice(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){alert('Voice typing does not work here. Open in Chrome, or use the keyboard 🎤 button.');return}
+ const r=new R();r.lang='en-IN';r.onresult=e=>ex('insertText',e.results[0][0].transcript+' ');r.onerror=()=>alert('No voice heard. Check mic permission and internet.');r.start();say('Speak')}
 
 
 // handwriting on top of the same typed page
@@ -318,18 +318,18 @@ function overlay(p,st){const ed=$('#ed'),box=el('div');box.style.cssText='positi
  c.onpointermove=e=>{if(!last)return;const n=pt(e);line(last,n);last=n};
  c.onpointerup=c.onpointercancel=()=>{if(!last)return;last=null;p.over=c.toDataURL();p.ow=box.offsetWidth;commit(p)}}
 function inkTools(p){const t=$('#tools');t.innerHTML='';const st=$('#stage');
- [['pen','✒️ पेन'],['hi','🖍 हाईलाइटर'],['eraser','⌫ इरेज़र']].forEach(([k,l])=>{const b=B(l,l,()=>{iTool=k;inkTools(p)});b.setAttribute('aria-pressed',iTool===k);t.append(b)});
- t.append(colorBtn(),B('⬆','ऊपर सरकाओ',()=>st.scrollBy(0,-250)),B('⬇','नीचे सरकाओ',()=>st.scrollBy(0,250)),B('साफ़','लिखाई साफ़ करो',()=>{if(!confirm('इस पेज की लिखाई साफ़ करो?'))return;p.over='';commit(p);renderStage()}))}
+ [['pen','✒️ Pen'],['hi','🖍 Highlighter'],['eraser','⌫ Eraser']].forEach(([k,l])=>{const b=B(l,l,()=>{iTool=k;inkTools(p)});b.setAttribute('aria-pressed',iTool===k);t.append(b)});
+ t.append(colorBtn(),B('⬆','Scroll up',()=>st.scrollBy(0,-250)),B('⬇','Scroll down',()=>st.scrollBy(0,250)),B('Clear','Clear writing',()=>{if(!confirm('Clear writing on this page?'))return;p.over='';commit(p);renderStage()}))}
 
 // stage
-function renderStage(){pick=null;const st=$('#stage'),p=P();st.innerHTML='';st.className=p.type;hist(p);FA={};rng=null;hidePic();renderModes();renderTools(p);if(p.type==='text')extraTools($('#tools'));if(p.type==='text')$('#tools').prepend(B('🎤 बोलो','बोलकर लिखो',voice));if(p.type==='draw'){zm=1;drawTools($('#tools'))}({text:stText,draw:stDraw,free:stFree})[p.type](p,st);st.scrollTop=0}
-function stText(p,st){const ed=el('div','paper');ed.id='ed';ed.contentEditable=true;ed.setAttribute('role','textbox');ed.setAttribute('aria-multiline','true');ed.setAttribute('aria-label','नोट लिखने की जगह');ed.innerHTML=p.html;st.append(ed);setTimeout(()=>{if(ed.isConnected){overlay(p,st);if(inking)inkTools(p)}});const wc=el('div');wc.id='wc';st.append(wc);guard(ed);count();let t;
+function renderStage(){pick=null;const st=$('#stage'),p=P();st.innerHTML='';st.className=p.type;hist(p);FA={};rng=null;hidePic();renderModes();renderTools(p);if(p.type==='text')extraTools($('#tools'));if(p.type==='text')$('#tools').prepend(B('🎤 Speak','Voice typing',voice));if(p.type==='draw'){zm=1;drawTools($('#tools'))}({text:stText,draw:stDraw,free:stFree})[p.type](p,st);st.scrollTop=0}
+function stText(p,st){const ed=el('div','paper');ed.id='ed';ed.contentEditable=true;ed.setAttribute('role','textbox');ed.setAttribute('aria-multiline','true');ed.setAttribute('aria-label','Writing area');ed.innerHTML=p.html;st.append(ed);setTimeout(()=>{if(ed.isConnected){overlay(p,st);if(inking)inkTools(p)}});const wc=el('div');wc.id='wc';st.append(wc);guard(ed);count();let t;
  ed.oninput=()=>{p.html=ed.innerHTML;touch();save();clearTimeout(t);t=setTimeout(()=>commit(p),600)};
  ed.onchange=e=>{if(e.target.type==='checkbox'){e.target.toggleAttribute('checked',e.target.checked);p.html=ed.innerHTML;commit(p)}}}
 function head(x,x1,y1,x2,y2){const a=Math.atan2(y2-y1,x2-x1),s=12+T.size*2;x.beginPath();x.moveTo(x2,y2);x.lineTo(x2-s*Math.cos(a-.45),y2-s*Math.sin(a-.45));x.moveTo(x2,y2);x.lineTo(x2-s*Math.cos(a+.45),y2-s*Math.sin(a+.45));x.stroke()}
 function stDraw(p,st){const sh=el('div','sheet bg-'+p.bg);sh.style.maxWidth=p.w+'px';sh.style.aspectRatio=p.w+'/'+p.h;
  if(p.base){const im=new Image();im.alt='';im.src=p.base;sh.append(im)}
- const c=el('canvas');c.width=p.w;c.height=p.h;c.setAttribute('role','img');c.setAttribute('aria-label','चित्र बनाने का पेज');sh.append(c);st.append(sh);
+ const c=el('canvas');c.width=p.w;c.height=p.h;c.setAttribute('role','img');c.setAttribute('aria-label','Drawing page');sh.append(c);st.append(sh);
  const x=c.getContext('2d');x.lineCap=x.lineJoin='round';if(p.ink){const im=new Image();im.onload=()=>x.drawImage(im,0,0);im.src=p.ink}
  const pt=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*p.w/r.width,(e.clientY-r.top)*p.h/r.height]};let s=null;
  const sty=e=>{const t=T.tool;x.globalCompositeOperation=t==='eraser'?'destination-out':'source-over';x.globalAlpha=t==='hi'?.35:1;x.strokeStyle=x.fillStyle=t==='white'?'#fff':col;let w=T.size*(t==='hi'?3:t==='eraser'||t==='white'?5:1);if(e.pointerType==='pen'&&e.pressure)w*=.4+e.pressure*1.2;x.lineWidth=w};
@@ -344,7 +344,7 @@ function stDraw(p,st){const sh=el('div','sheet bg-'+p.bg);sh.style.maxWidth=p.w+
  c.onpointerdown=e=>{e.preventDefault();if(!e.isPrimary)return;
   if(T.tool==='move'){moveSel(e,c,x,p,pt);return}
   if(T.tool==='fix'){fixText(x,p,pt(e),c);return}
-  if(T.tool==='type'){const v=prompt('क्या लिखना है?');if(!v)return;const[u,w]=pt(e),z=18+T.size*2;x.globalCompositeOperation='source-over';x.globalAlpha=1;x.fillStyle=col;x.font=z+'px sans-serif';v.split('\\n').forEach((l,i)=>x.fillText(l,u,w+i*z*1.3));p.ink=c.toDataURL();commit(p);return}
+  if(T.tool==='type'){const v=prompt('What to write?');if(!v)return;const[u,w]=pt(e),z=18+T.size*2;x.globalCompositeOperation='source-over';x.globalAlpha=1;x.fillStyle=col;x.font=z+'px sans-serif';v.split('\\n').forEach((l,i)=>x.fillText(l,u,w+i*z*1.3));p.ink=c.toDataURL();commit(p);return}
   if(e.pointerType==='touch'&&!fingerDraw){const sc=$('#stage');c.setPointerCapture(e.pointerId);let ly=e.clientY,lx=e.clientX;
    c.onpointermove=m=>{sc.scrollTop-=m.clientY-ly;sc.scrollLeft-=m.clientX-lx;ly=m.clientY;lx=m.clientX};
    c.onpointerup=c.onpointercancel=()=>{c.onpointermove=mv;c.onpointerup=c.onpointercancel=up};return}
@@ -353,7 +353,7 @@ c.setPointerCapture(e.pointerId);const[a,b]=pt(e);s={a,b,la:a,lb:b,pts:[[a,b]],p
  c.onpointermove=mv;c.onpointerup=c.onpointercancel=up}
 
 // freeform canvas
-const lab=i=>({text:'टेक्स्ट बॉक्स',shape:'आकार',img:'चित्र'}[i.k])+(i.text?': '+i.text.slice(0,40):'');
+const lab=i=>({text:'Text box',shape:'Shape',img:'Drawing'}[i.k])+(i.text?': '+i.text.slice(0,40):'');
 const shapeSvg=i=>{const c=esc(i.color),a=`fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="3" vector-effect="non-scaling-stroke"`;
  return`<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${i.shape==='ellipse'?`<ellipse cx="50" cy="50" rx="48" ry="48" ${a}/>`:i.shape==='diamond'?`<polygon points="50,2 98,50 50,98 2,50" ${a}/>`:`<rect x="2" y="2" width="96" height="96" rx="8" ${a}/>`}</svg>`};
 const itemHtml=i=>`<div class="it ${i.k}" data-id="${i.id}" tabindex="0" role="group" aria-label="${esc(lab(i))}" style="left:${i.x}px;top:${i.y}px;width:${i.w}px;height:${i.h}px;--c:${esc(i.color)}">${i.k==='img'?`<img alt="" src="${i.src}" draggable="false">`:(i.k==='shape'?shapeSvg(i):'')+`<div class="tx">${esc(i.text||'')}</div>`}</div>`;
@@ -362,7 +362,7 @@ function edge(i,tx,ty){const[cx,cy]=ctr(i),dx=tx-cx,dy=ty-cy;if(!dx&&!dy)return[
 function connSvg(p){const L=p.conn.map(c=>{const a=p.items.find(i=>i.id===c.a),b=p.items.find(i=>i.id===c.b);if(!a||!b)return'';const[ax,ay]=ctr(a),[bx,by]=ctr(b),[x1,y1]=edge(a,bx,by),[x2,y2]=edge(b,ax,ay);return`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#555" stroke-width="2.5" marker-end="url(#ar)"/>`}).join('');
  return`<svg class="cn" width="1" height="1" style="position:absolute;left:0;top:0;overflow:visible;pointer-events:none" aria-hidden="true"><defs><marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="#555"/></marker></defs>${L}</svg>`}
 function stFree(p,st){const vp=el('div','vp'),w=el('div','world'),V=p.view,ptrs=new Map(),find=id=>p.items.find(i=>i.id===id);let sel=null,drag=null,ct;
- vp.tabIndex=0;vp.setAttribute('role','application');vp.setAttribute('aria-label','फ्रीफ़ॉर्म कैनवास। आइटम पर Tab से आओ, तीर कुंजियों से हिलाओ, Enter से लिखो, Delete से हटाओ।');vp.append(w);st.append(vp);
+ vp.tabIndex=0;vp.setAttribute('role','application');vp.setAttribute('aria-label','Board. Tab to an item, arrows move, Enter edits, Delete removes.');vp.append(w);st.append(vp);
  const apply=()=>{w.style.transform=`translate(${V.x}px,${V.y}px) scale(${V.z})`;vp.style.backgroundPosition=`${V.x}px ${V.y}px`;vp.style.backgroundSize=`${24*V.z}px ${24*V.z}px`;const z=$('#zl');if(z)z.textContent=Math.round(V.z*100)+'%'};
  const zoomAt=(mx,my,f)=>{const nz=clamp(V.z*f,.2,3),k=nz/V.z;V.x=mx-(mx-V.x)*k;V.y=my-(my-V.y)*k;V.z=nz;apply();save()};
  const wp=e=>{const r=vp.getBoundingClientRect();return[(e.clientX-r.left-V.x)/V.z,(e.clientY-r.top-V.y)/V.z]};
@@ -374,8 +374,8 @@ function stFree(p,st){const vp=el('div','vp'),w=el('div','world'),V=p.view,ptrs=
  function add(k,x,y,extra){const shape=['rect','ellipse','diamond'].includes(k);const i=Object.assign({id:uid(),k:shape?'shape':k,shape:shape?k:undefined,x:Math.round(x-(shape?70:100)),y:Math.round(y-(shape?50:30)),w:shape?140:200,h:shape?100:60,text:'',color:col},extra);p.items.push(i);build();select(i.id);commit(p);if(i.k!=='img'){setTool('select');edit(w.querySelector(`[data-id="${i.id}"]`))}return i}
  function edit(e){const i=find(e.dataset.id),tx=e.querySelector('.tx');if(!tx)return;tx.contentEditable='plaintext-only';if(tx.contentEditable!=='plaintext-only')tx.contentEditable='true';tx.focus();
   const done=()=>{tx.removeEventListener('blur',done);tx.contentEditable='false';i.text=tx.innerText.replace(/\n$/,'');e.setAttribute('aria-label',lab(i));commit(p)};tx.addEventListener('blur',done)}
- function pick(id){if(!F.from){F.from=id;say('पहला आइटम चुना। अब दूसरा चुनो।');return}if(id!==F.from){const k=p.conn.findIndex(c=>(c.a===F.from&&c.b===id)||(c.a===id&&c.b===F.from));k>-1?p.conn.splice(k,1):p.conn.push({id:uid(),a:F.from,b:id});redraw();commit(p);say(k>-1?'कनेक्शन हटाया':'तीर जुड़ा')}F.from=null}
- function del(){if(!sel)return;p.items=p.items.filter(i=>i.id!==sel);p.conn=p.conn.filter(c=>c.a!==sel&&c.b!==sel);sel=null;build();commit(p);say('हटाया')}
+ function pick(id){if(!F.from){F.from=id;say('First item picked. Now pick the second.');return}if(id!==F.from){const k=p.conn.findIndex(c=>(c.a===F.from&&c.b===id)||(c.a===id&&c.b===F.from));k>-1?p.conn.splice(k,1):p.conn.push({id:uid(),a:F.from,b:id});redraw();commit(p);say(k>-1?'Link removed':'Arrow added')}F.from=null}
+ function del(){if(!sel)return;p.items=p.items.filter(i=>i.id!==sel);p.conn=p.conn.filter(c=>c.a!==sel&&c.b!==sel);sel=null;build();commit(p);say('Removed')}
  FA={zoom:f=>{const r=vp.getBoundingClientRect();zoomAt(r.width/2,r.height/2,f)},reset:()=>{V.x=40;V.y=40;V.z=1;apply();save()},del,
   img:o=>{const r=vp.getBoundingClientRect(),k=Math.min(1,300/o.w);add('img',(r.width/2-V.x)/V.z,(r.height/2-V.y)/V.z,{src:o.src,w:Math.round(o.w*k),h:Math.round(o.h*k)})},
   recolor:c=>{const i=find(sel);if(i){i.color=c;build();commit(p)}}};
@@ -407,13 +407,13 @@ function stFree(p,st){const vp=el('div','vp'),w=el('div','world'),V=p.view,ptrs=
 // PDF import / export
 $('#impPdf').onclick=()=>$('#pdfIn').click();
 $('#pdfIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
- if(!window.pdfjsLib){say('PDF लाइब्रेरी लोड नहीं हुई। इंटरनेट जाँचो।');return}
+ if(!window.pdfjsLib){say('PDF library did not load. Check internet.');return}
  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
- try{say('PDF खुल रही है…');const doc=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise,n=N(),at=n.pages.findIndex(p=>p.id===S.cur.p),add=[],max=Math.min(doc.numPages,40);
+ try{say('PDF is opening…');const doc=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise,n=N(),at=n.pages.findIndex(p=>p.id===S.cur.p),add=[],max=Math.min(doc.numPages,40);
   for(let i=1;i<=max;i++){const pg=await doc.getPage(i),v0=pg.getViewport({scale:1}),sc=900/v0.width,v=pg.getViewport({scale:sc}),c=el('canvas');c.width=900;c.height=Math.round(v.height);await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise;
    const p=mkPage('draw');p.bg='blank';p.w=c.width;p.h=c.height;p.base=c.toDataURL('image/jpeg',.7);p.title=f.name.slice(0,18)+' '+i;p.pdf=f.name;p.txt=(await pg.getTextContent()).items.filter(t=>t.str.trim()).map(t=>{const[a,b]=v.convertToViewportPoint(t.transform[4],t.transform[5]),h=Math.hypot(t.transform[2],t.transform[3])*sc;return[a,b-h,t.width*sc,h,t.str]});add.push(p)}
-  n.pages.splice(at+1,0,...add);S.cur.p=add[0].id;touch();save();renderPages();renderStage();say(max+' PDF पेज जुड़े'+(doc.numPages>max?' (पहले 40)':'')+'। इन पर लिख और बना सकते हो।')}catch(err){say('PDF नहीं खुली')}};
-function buildPrint(){const n=N(),r=$('#printRoot');r.innerHTML='<h1 class="pt">'+esc(n.title||'बिना शीर्षक')+'</h1>';
+  n.pages.splice(at+1,0,...add);S.cur.p=add[0].id;touch();save();renderPages();renderStage();say(max+' PDF pages added'+(doc.numPages>max?' (first 40)':'')+'. You can write and draw on them.')}catch(err){say('PDF did not open')}};
+function buildPrint(){const n=N(),r=$('#printRoot');r.innerHTML='<h1 class="pt">'+esc(n.title||'Untitled')+'</h1>';
  n.pages.forEach(p=>{const d=el('div','pp');
   if(p.type==='text')d.innerHTML='<div class="paper">'+p.html+'</div>';
   else if(p.type==='draw')d.innerHTML=`<div class="sheet bg-${p.bg}" style="aspect-ratio:${p.w}/${p.h}">${p.base?`<img src="${p.base}" alt="">`:''}${p.ink?`<img src="${p.ink}" alt="">`:''}</div>`;
@@ -433,5 +433,6 @@ function renderAll(){renderSide();renderPages();$('#title').value=N().title;rend
 (async()=>{try{const d=await idb('readonly',o=>o.get(KEY));if(d)S=JSON.parse(d)}catch(e){}theme();renderPal();renderAll()})();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');navigator.storage&&navigator.storage.persist&&navigator.storage.persist();</script>
+<script>addEventListener('beforeinstallprompt',e=>{e.preventDefault();const b=document.createElement('button');b.className='b pri';b.textContent='📲 Install app';b.onclick=async()=>{await e.prompt();b.remove()};document.querySelector('header').prepend(b)});</script>
 </body>
 </html>
