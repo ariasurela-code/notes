@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>नोट्स</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0A5FD6"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root{--bg:#F2F2F7;--side:#FBFBFD;--card:#fff;--ink:#1C1C1E;--mute:#5F5F66;--line:#D4D4DA;--acc:#0A5FD6;--accT:#fff;--sh:0 2px 12px rgba(0,0,0,.08);color-scheme:light}
+[data-theme=dark]{--bg:#000;--side:#1C1C1E;--card:#2C2C2E;--ink:#F2F2F7;--mute:#B4B4BC;--line:#48484A;--acc:#4C9DFF;--accT:#001B3D;--sh:0 2px 12px rgba(0,0,0,.6);color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;height:100dvh;overflow:hidden}
+body{margin:0;font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","Noto Sans Devanagari",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+#app{display:grid;grid-template-columns:290px 1fr;height:100%;height:100dvh;grid-template-rows:minmax(0,1fr)}
+#side{-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;padding:12px;gap:8px;overflow-y:auto}
+#main{display:flex;flex-direction:column;min-width:0;min-height:0;position:relative}
+.cols{display:flex;flex:1;min-height:0;min-width:0}
+#pages{width:176px;flex-shrink:0;overflow:auto;padding:10px;border-right:1px solid var(--line);background:var(--side);display:flex;flex-direction:column;gap:6px}
+#stage{flex:1;min-height:0;min-width:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;position:relative;padding:20px}#stage.free{padding:0;overflow:hidden}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.b{min-height:40px;min-width:40px;padding:6px 11px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.b:hover{filter:brightness(.96)}.b:disabled{opacity:.5;cursor:not-allowed}
+.b[aria-pressed=true],.b[aria-current=true]{background:var(--acc);color:var(--accT);border-color:var(--acc)}
+.b.pri{background:var(--acc);color:var(--accT);border-color:var(--acc)}
+.bar,#tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--side)}
+#title{flex:1;min-width:140px;font:600 1.15rem inherit;font-family:inherit;border:0;background:transparent;color:var(--ink);padding:6px;border-radius:8px}
+input[type=search],select,.fld{min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;max-width:100%}
+.fr,.nt,.pg{display:block;width:100%;text-align:left}.nt small{display:block;opacity:.8}
+.pg{padding:6px;font-size:.78rem}.pg .th{height:64px;background:#fff;border-radius:6px;overflow:hidden;color:#333;margin-bottom:4px;position:relative;font-size:.62rem;padding:3px}
+.pg .th img{width:100%;height:100%;object-fit:contain}
+h2.s{font-size:.78rem;color:var(--mute);margin:8px 0 2px;font-weight:600}
+#saved{font-size:.8rem;color:var(--mute)}
+#pal{position:absolute;top:104px;right:14px;z-index:30;display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);padding:12px;width:min(330px,92vw)}
+#pal.on{display:block}.sw{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.cs{width:30px;height:30px;border-radius:50%;border:2px solid #0007;padding:0;cursor:pointer}
+.paper{max-width:794px;min-height:1000px;margin:0 auto;background:#fff;color:#1C1C1E;border-radius:14px;box-shadow:var(--sh);padding:56px 64px;outline:none;font:17px/1.6 Georgia,"Noto Serif Devanagari",serif}
+.paper h1{font-size:2rem;line-height:1.2}.paper h2{font-size:1.45rem}.paper img{max-width:100%}
+.paper table{border-collapse:collapse;width:100%}.paper td{border:1px solid #BBB;padding:8px;min-width:50px}
+.ck{display:flex;gap:8px}.ck input{width:20px;height:20px;margin-top:5px}
+.sheet{position:relative;margin:0 auto;background-color:#fff;border-radius:6px;box-shadow:var(--sh);overflow:hidden;width:100%}
+.sheet img,.sheet canvas{position:absolute;inset:0;width:100%;height:100%}.sheet canvas{touch-action:none;cursor:crosshair}
+.bg-grid{background-image:linear-gradient(#0002 1px,transparent 1px),linear-gradient(90deg,#0002 1px,transparent 1px);background-size:30px 30px}
+.bg-ruled{background-image:linear-gradient(#4a7fd440 1px,transparent 1px);background-size:100% 36px}
+.vp{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab;background-color:#fff;background-image:radial-gradient(circle,#0003 1.2px,transparent 1.6px);background-size:24px 24px}
+.world{position:absolute;left:0;top:0;transform-origin:0 0}
+.it{position:absolute;cursor:move;color:#1C1C1E}.it.text{border:1.5px dashed #0004;border-radius:10px;padding:6px 8px;background:#fffc}
+.it .tx{position:relative;white-space:pre-wrap;word-break:break-word;outline:none;height:100%;overflow:hidden;cursor:text}
+.it.text .tx{color:var(--c)}.it.shape .tx{display:flex;align-items:center;justify-content:center;text-align:center;padding:8px}
+.it.shape svg{position:absolute;inset:0;width:100%;height:100%}.it img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.it.sel{outline:3px solid var(--acc);outline-offset:3px}.rz{position:absolute;right:-13px;bottom:-13px;width:26px;height:26px;border-radius:50%;background:var(--acc);border:2px solid #fff;cursor:nwse-resize}
+#printRoot,.sr{display:none}.sr{position:absolute;left:-999px}
+#menu{display:none}
+@media(max-width:900px){#app{grid-template-columns:1fr}#menu{display:inline-block}
+#side{position:fixed;z-index:40;inset:0 15% 0 0;transform:translateX(-105%);transition:transform .2s;box-shadow:var(--sh)}#side.open{transform:none}
+.cols{flex-direction:column}#pages{width:100%;flex-direction:row;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto}.pg{width:110px;flex-shrink:0}
+#stage{padding:8px}.paper{padding:22px 18px;min-height:70vh}
+.bar,#tools{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;flex:none}.bar>*,#tools>*{flex:none}#title{min-width:140px;flex:1 0 140px}
+#pages{flex:none;max-height:96px}.pg .th{height:40px}.paper{min-height:60vh}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{@page{margin:12mm}body{background:#fff}#app,#pal,#status{display:none!important}#printRoot{display:block!important}
+.pp{break-after:page;margin-bottom:12px}.paper{box-shadow:none;padding:0;min-height:0}.sheet{box-shadow:none;border:1px solid #ccc;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.fx{position:relative;overflow:hidden}.pt{font-family:Georgia,serif}}
+
+/* polish */
+.b{border:1px solid transparent;border-radius:12px;background:color-mix(in srgb,var(--ink) 7%,transparent);transition:transform .1s}.b:active{transform:scale(.94)}
+.paper{border-radius:18px}.sep{width:1px;height:24px;background:var(--line)}
+#modes{display:flex;gap:6px;padding:8px 12px;background:var(--side)}#modes .b{flex:1;font-weight:600}
+#ib{position:fixed;left:8px;right:8px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:35;display:none;gap:6px;justify-content:center;flex-wrap:wrap;padding:8px;background:var(--card);border-radius:16px;box-shadow:0 4px 24px #0006}
+.paper img{border-radius:8px;height:auto}.paper img.on{outline:3px solid var(--acc)}
+#wc{font-size:.75rem;color:var(--mute);text-align:center;padding:6px}
+@media(max-width:900px){#pages{max-height:none;padding:6px 10px;align-items:center}#pages .th{display:none}.pg{width:auto!important;white-space:nowrap}#pages>div{flex-wrap:nowrap!important;flex:none}}
+</style>
+</head>
+<body>
+<div id="app">
+<aside id="side" aria-label="फ़ोल्डर और नोट">
+  <div class="bar" style="padding:0;border:0;background:none"><h1 style="font-size:1.3rem;margin:0;flex:1">नोट्स</h1><button class="b" id="theme" aria-label="डार्क / लाइट मोड बदलो">🌓</button></div>
+  <input type="search" id="q" placeholder="शीर्षक या लिखावट खोजो (Ctrl+K)" aria-label="नोट खोजो">
+  <h2 class="s">फ़ोल्डर</h2><div id="folders"></div><div id="fact" class="bar" style="padding:0;border:0;background:none"></div>
+  <button class="b" id="newFolder">📁 नया फ़ोल्डर</button>
+  <h2 class="s">नोट</h2><button class="b pri" id="newNote">＋ नया नोट (Alt+N)</button><div id="notes" style="display:flex;flex-direction:column;gap:6px"></div>
+  <details><summary style="cursor:pointer;min-height:32px">⌨ शॉर्टकट</summary><p style="font-size:.82rem;color:var(--mute)">Ctrl+Z / Ctrl+Y: पीछे/आगे · Ctrl+B/I/U: मोटा/तिरछा/रेखांकित · Ctrl+K: खोज · Ctrl+P: PDF/प्रिंट · Alt+N: नया नोट · Alt+P: नया पेज · फ्रीफ़ॉर्म: Delete हटाओ, तीर हिलाओ, Enter लिखो, +/− ज़ूम, Ctrl+स्क्रॉल या दो उँगलियाँ ज़ूम</p></details>
+</aside>
+<div id="main">
+  <header class="bar" role="toolbar" aria-label="नोट के काम">
+    <button class="b" id="menu" aria-label="मेन्यू खोलो" aria-expanded="false">☰</button>
+    <input id="title" aria-label="नोट का शीर्षक" placeholder="शीर्षक">
+    <button class="b" id="pin" aria-label="पिन करो" aria-pressed="false">📌</button>
+    <button class="b" id="star" aria-label="ज़रूरी चिह्नित करो" aria-pressed="false">★</button>
+    <select id="mv" aria-label="फ़ोल्डर में डालो"></select>
+    <button class="b" id="dupN" aria-label="नोट की कॉपी बनाओ">⎘</button>
+    <button class="b" id="delN" aria-label="नोट हटाओ">🗑</button>
+    <button class="b" id="impPdf">PDF खोलो</button>
+    <button class="b pri" id="expPdf">PDF / प्रिंट</button>
+    <button class="b" id="undo" aria-label="पीछे जाओ">↩</button><button class="b" id="redo" aria-label="आगे करो">↪</button>
+    <span id="saved" aria-hidden="true"></span>
+  </header>
+  <div id="modes"></div><div id="tools" role="toolbar" aria-label="पेज के औज़ार"></div>
+  <div class="cols"><nav id="pages" aria-label="पेज"></nav><main id="stage"></main></div>
+  <div id="pal" role="dialog" aria-label="रंग चुनो"></div>
+</div>
+</div>
+<div id="printRoot"></div><div id="status" class="sr" role="status" aria-live="polite"></div>
+<input type="file" id="imgIn" accept="image/*" hidden><input type="file" id="pdfIn" accept="application/pdf" hidden>
+<script>
+const $=s=>document.querySelector(s),el=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e};
+const uid=()=>Math.random().toString(36).slice(2,9),clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const strip=h=>String(h).replace(/<[^>]+>/g,' ');
+const say=m=>{const s=$('#status');s.textContent='';setTimeout(()=>s.textContent=m,30)};
+const KEY='notesAppV1',H={},T={tool:'pen',size:4},F={tool:'select',from:null};let fingerDraw=true,dirty=false,tmr,col='#1C1C1E',rng=null,FA={};
+const mkPage=t=>({id:uid(),type:t,title:'',bg:'ruled',html:'',ink:'',base:'',w:900,h:1200,items:[],conn:[],view:{x:40,y:40,z:1}});
+const mkNote=(t,ty)=>({id:uid(),title:t,folder:null,pin:false,star:false,upd:Date.now(),pages:[mkPage(ty||'text')]});
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.notes||!S.notes.length){const n=mkNote('स्वागत है');n.pages[0].html='<h1>स्वागत है</h1><p>यहाँ लिखो, हाथ से बनाओ, या फ्रीफ़ॉर्म कैनवास पर विचार जोड़ो। सब कुछ अपने-आप इसी डिवाइस में सेव होता है।</p>';S={folders:[],notes:[n],cur:{n:n.id,p:n.pages[0].id,f:'all'},theme:null,colors:[]}}
+const N=()=>S.notes.find(n=>n.id===S.cur.n)||(S.cur.n=S.notes[0].id,S.notes[0]);
+const P=()=>{const n=N();return n.pages.find(p=>p.id===S.cur.p)||(S.cur.p=n.pages[0].id,n.pages[0])};
+const touch=()=>{N().upd=Date.now()};
+function save(){dirty=true;$('#saved').textContent='सेव हो रहा है…';clearTimeout(tmr);tmr=setTimeout(flush,400)}
+const DB=new Promise((ok,no)=>{const r=indexedDB.open('notesDB',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const idb=async(mode,fn)=>{const db=await DB;return new Promise((ok,no)=>{const t=db.transaction('s',mode),q=fn(t.objectStore('s'));t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=()=>no(t.error)})};
+async function flush(){if(!dirty)return;dirty=false;try{await idb('readwrite',o=>o.put(JSON.stringify(S),KEY));$('#saved').textContent='✓ सेव हुआ'}catch(e){dirty=true;$('#saved').textContent='⚠ स्टोरेज भर गया';say('स्टोरेज भर गया। ज़रूरी पेज PDF में निकाल लो और पुराने पेज हटाओ।')}}
+addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>document.hidden&&flush());
+addEventListener('beforeunload',e=>{flush();if(dirty){e.preventDefault();e.returnValue=''}});
+
+// history (per page, in memory)
+const snapOf=p=>JSON.stringify(p.type==='text'?{html:p.html,over:p.over||''}:p.type==='draw'?{ink:p.ink}:{items:p.items,conn:p.conn});
+const hist=p=>H[p.id]||(H[p.id]={u:[snapOf(p)],r:[]});
+function commit(p){const h=hist(p),s=snapOf(p);if(h.u[h.u.length-1]===s)return;h.u.push(s);if(h.u.length>30)h.u.shift();h.r=[];touch();save();renderPages(true)}
+function undo(){const p=P(),h=hist(p);if(h.u.length<2){say('और पीछे नहीं');return}h.r.push(h.u.pop());Object.assign(p,JSON.parse(h.u[h.u.length-1]));renderStage();save();say('पीछे गए')}
+function redo(){const p=P(),h=hist(p);if(!h.r.length){say('आगे कुछ नहीं');return}const s=h.r.pop();h.u.push(s);Object.assign(p,JSON.parse(s));renderStage();save();say('आगे आए')}
+$('#undo').onclick=undo;$('#redo').onclick=redo;
+
+// sidebar
+const descs=id=>[id,...S.folders.filter(f=>f.parent===id).flatMap(f=>descs(f.id))];
+const plain=n=>(n.title+' '+n.pages.map(p=>p.title+' '+strip(p.html)+' '+p.items.map(i=>i.text||'').join(' ')).join(' ')).toLowerCase();
+function renderSide(){
+ const f=S.cur.f,q=$('#q').value.trim().toLowerCase(),fl=[];
+ const walk=(par,d)=>S.folders.filter(x=>x.parent===par).forEach(x=>{fl.push([x,d]);walk(x.id,d+1)});walk(null,0);
+ const row=(k,t,d)=>`<button class="b fr" data-f="${k}" aria-pressed="${f===k}" style="padding-left:${11+d*16}px">${t}</button>`;
+ $('#folders').innerHTML=row('all','📚 सब नोट',0)+row('pin','📌 पिन किए',0)+row('star','★ ज़रूरी',0)+fl.map(([x,d])=>row(x.id,'📁 '+esc(x.name),d)).join('');
+ const isF=S.folders.some(x=>x.id===f);$('#fact').innerHTML=isF?'<button class="b" data-a="ren">नाम बदलो</button><button class="b" data-a="sub">उप-फ़ोल्डर</button><button class="b" data-a="del">हटाओ</button>':'';
+ let list=S.notes.filter(n=>f==='all'||(f==='pin'?n.pin:f==='star'?n.star:descs(f).includes(n.folder)));
+ if(q)list=list.filter(n=>plain(n).includes(q));
+ list.sort((a,b)=>b.pin-a.pin||b.upd-a.upd);
+ $('#notes').innerHTML=list.map(n=>`<button class="b nt" data-n="${n.id}" aria-current="${n.id===S.cur.n}">${n.pin?'📌 ':''}${n.star?'★ ':''}<b>${esc(n.title||'बिना शीर्षक')}</b><small>${new Date(n.upd).toLocaleDateString('hi-IN')} · ${n.pages.length} पेज</small></button>`).join('')||'<p style="color:var(--mute)">कोई नोट नहीं मिला।</p>';
+ $('#mv').innerHTML='<option value="">फ़ोल्डर: कोई नहीं</option>'+fl.map(([x,d])=>`<option value="${x.id}" ${N().folder===x.id?'selected':''}>${'— '.repeat(d)}${esc(x.name)}</option>`).join('');
+ const n=N();$('#pin').setAttribute('aria-pressed',n.pin);$('#star').setAttribute('aria-pressed',n.star);
+}
+$('#folders').onclick=e=>{const b=e.target.closest('[data-f]');if(b){S.cur.f=b.dataset.f;renderSide();save()}};
+$('#fact').onclick=e=>{const a=e.target.dataset.a,f=S.folders.find(x=>x.id===S.cur.f);if(!a||!f)return;
+ if(a==='ren'){const v=prompt('नया नाम',f.name);if(v&&v.trim())f.name=v.trim()}
+ else if(a==='sub'){const v=prompt('उप-फ़ोल्डर का नाम');if(v&&v.trim())S.folders.push({id:uid(),name:v.trim(),parent:f.id})}
+ else if(confirm('फ़ोल्डर हटाओ? इसके नोट और उप-फ़ोल्डर ऊपर वाले फ़ोल्डर में चले जाएँगे।')){S.folders.forEach(x=>{if(x.parent===f.id)x.parent=f.parent});S.notes.forEach(n=>{if(n.folder===f.id)n.folder=f.parent});S.folders=S.folders.filter(x=>x!==f);S.cur.f='all'}
+ save();renderSide()};
+$('#newFolder').onclick=()=>{const v=prompt('फ़ोल्डर का नाम');if(!v||!v.trim())return;const par=S.folders.some(x=>x.id===S.cur.f)?S.cur.f:null;S.folders.push({id:uid(),name:v.trim(),parent:par});S.cur.f='all';save();renderSide();say('फ़ोल्डर बना')};
+$('#notes').onclick=e=>{const b=e.target.closest('[data-n]');if(b)pickNote(b.dataset.n)};
+$('#q').oninput=renderSide;
+function pickNote(id){S.cur.n=id;S.cur.p=N().pages[0].id;renderAll();save();closeMenu()}
+function newNote(){const n=mkNote('');if(S.folders.some(x=>x.id===S.cur.f))n.folder=S.cur.f;S.notes.push(n);S.cur.n=n.id;S.cur.p=n.pages[0].id;renderAll();save();closeMenu();$('#title').focus();say('नया नोट')}
+$('#newNote').onclick=newNote;
+$('#title').oninput=e=>{N().title=e.target.value;touch();save();clearTimeout($('#title')._t);$('#title')._t=setTimeout(renderSide,300)};
+$('#pin').onclick=()=>{N().pin=!N().pin;save();renderSide();say(N().pin?'पिन किया':'पिन हटाया')};
+$('#star').onclick=()=>{N().star=!N().star;save();renderSide()};
+$('#mv').onchange=e=>{N().folder=e.target.value||null;save();renderSide();say('नोट फ़ोल्डर में गया')};
+$('#dupN').onclick=()=>{const c=JSON.parse(JSON.stringify(N()));c.id=uid();c.title=(c.title||'बिना शीर्षक')+' की कॉपी';c.upd=Date.now();c.pages.forEach(p=>p.id=uid());S.notes.push(c);S.cur.n=c.id;S.cur.p=c.pages[0].id;renderAll();save();say('कॉपी बनी')};
+$('#delN').onclick=()=>{if(!confirm('यह नोट और उसके सारे पेज हमेशा के लिए हट जाएँगे। पक्का?'))return;S.notes=S.notes.filter(n=>n!==N());if(!S.notes.length)S.notes.push(mkNote(''));S.cur.n=S.notes[0].id;S.cur.p=S.notes[0].pages[0].id;renderAll();save();say('नोट हटाया')};
+const closeMenu=()=>{$('#side').classList.remove('open');$('#menu').setAttribute('aria-expanded','false')};
+$('#menu').onclick=()=>{const o=$('#side').classList.toggle('open');$('#menu').setAttribute('aria-expanded',o)};
+function theme(){document.documentElement.dataset.theme=S.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}
+$('#theme').onclick=()=>{S.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';theme();save()};
+
+// pages panel
+function renderPages(keep){const n=N();
+ $('#pages').innerHTML=n.pages.map((p,i)=>{const th=p.type==='text'?esc(strip(p.html).trim().slice(0,70)):p.type==='draw'?(p.base||p.ink?`<img alt="" src="${p.ink||p.base}">`:''):`फ्रीफ़ॉर्म · ${p.items.length} आइटम`;
+  return `<button class="b pg" data-p="${p.id}" aria-current="${p.id===S.cur.p}"><div class="th" aria-hidden="true">${th}</div>${i+1}. ${esc(p.title||{text:'लिखित',draw:'चित्र',free:'फ्रीफ़ॉर्म'}[p.type])}</button>`}).join('')+
+ '<div style="display:flex;flex-wrap:wrap;gap:4px"><button class="b" data-add="text" aria-label="नया लिखित पेज">＋ लिखित</button><button class="b" data-add="draw" aria-label="नया चित्र पेज">＋ चित्र</button><button class="b" data-add="free" aria-label="नया फ्रीफ़ॉर्म पेज">＋ फ्री</button></div>'+
+ '<div style="display:flex;flex-wrap:wrap;gap:4px"><button class="b" data-a="up" aria-label="पेज ऊपर">↑</button><button class="b" data-a="dn" aria-label="पेज नीचे">↓</button><button class="b" data-a="dup" aria-label="पेज की कॉपी">⎘</button><button class="b" data-a="ren" aria-label="पेज का नाम बदलो">✎</button><button class="b" data-a="del" aria-label="पेज हटाओ">🗑</button></div>';
+ if(keep){}}
+$('#pages').onclick=e=>{const n=N(),i=n.pages.findIndex(p=>p.id===S.cur.p),b=e.target.closest('button');if(!b)return;
+ if(b.dataset.p){S.cur.p=b.dataset.p;renderPages();renderStage();save();return}
+ if(b.dataset.add){addPage(b.dataset.add);return}
+ const a=b.dataset.a,pg=n.pages;
+ if(a==='up'&&i>0)[pg[i-1],pg[i]]=[pg[i],pg[i-1]];
+ else if(a==='dn'&&i<pg.length-1)[pg[i+1],pg[i]]=[pg[i],pg[i+1]];
+ else if(a==='dup'){const c=JSON.parse(JSON.stringify(pg[i]));c.id=uid();pg.splice(i+1,0,c);S.cur.p=c.id;renderStage()}
+ else if(a==='ren'){const v=prompt('पेज का नाम',pg[i].title);if(v!==null)pg[i].title=v.trim()}
+ else if(a==='del'){if(pg.length<2){say('आख़िरी पेज नहीं हटा सकते');return}if(!confirm('यह पेज हटाओ?'))return;pg.splice(i,1);S.cur.p=pg[Math.max(0,i-1)].id;renderStage()}
+ touch();save();renderPages();const c=$('.pg[aria-current=true]');if(c)c.focus()};
+function addPage(t){const n=N(),i=n.pages.findIndex(p=>p.id===S.cur.p),p=mkPage(t);n.pages.splice(i+1,0,p);S.cur.p=p.id;touch();save();renderPages();renderStage();say('नया पेज जुड़ा')}
+
+// colours / palette
+function renderPal(){const sw=[];for(let h=0;h<360;h+=30)[30,50,70].forEach(l=>sw.push(hsl(h,75,l)));['#000000','#555555','#AAAAAA','#FFFFFF'].forEach(c=>sw.push(c));
+ const mk=c=>`<button class="cs" data-c="${c}" style="background:${c}" aria-label="रंग ${c}"></button>`;
+ $('#pal').innerHTML=`<b>रंग</b><div class="sw">${sw.map(mk).join('')}</div><b>मेरे रंग</b><div class="sw">${S.colors.map(mk).join('')||'<small>खाली</small>'}</div><div style="display:flex;gap:8px;align-items:center"><label>कोई भी रंग <input type="color" id="nat" value="${col}"></label><button class="b" id="addCol">पैलेट में जोड़ो</button></div>`;
+ $('#nat').oninput=e=>setColor(e.target.value)}
+function closePal(){$('#pal').classList.remove('on');const b=$('#tools [aria-label="रंग चुनो"]');if(b)b.setAttribute('aria-expanded',false)}
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#pal,[aria-label="रंग चुनो"]'))closePal()},true);
+function hsl(h,s,l){s/=100;l/=100;const a=s*Math.min(l,1-l),f=n=>{const k=(n+h/30)%12;return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1)))).toString(16).padStart(2,'0')};return'#'+f(0)+f(8)+f(4)}
+$('#pal').onclick=e=>{const c=e.target.dataset.c;if(c){setColor(c);closePal()}if(e.target.id==='addCol'&&!S.colors.includes(col)){S.colors.push(col);save();renderPal()}};
+function setColor(c){col=c;const d=$('#colDot');if(d)d.style.background=c;const p=P();
+ if(p.type==='text')ex('foreColor',c);else if(FA.recolor)FA.recolor(c);say('रंग '+c)}
+
+// toolbar
+const B=(l,t,fn,tool)=>{const b=el('button','b');b.type='button';b.innerHTML=l;b.title=t;b.setAttribute('aria-label',t);b.onclick=fn;if(tool){b.dataset.t=tool;b.setAttribute('aria-pressed',false)}return b};
+const SEL=(lab,opts,fn)=>{const s=el('select');s.setAttribute('aria-label',lab);s.innerHTML=`<option value="">${lab}</option>`+opts.map(([v,t])=>`<option value="${v}">${t}</option>`).join('');s.onchange=()=>{if(s.value)fn(s.value);s.value=''};return s};
+function colorBtn(){const b=B('<span id="colDot" style="display:inline-block;width:18px;height:18px;border-radius:50%;border:2px solid #0007;vertical-align:middle;background:'+col+'"></span> रंग','रंग चुनो',()=>{const o=$('#pal').classList.toggle('on');b.setAttribute('aria-expanded',o)});b.setAttribute('aria-expanded',false);return b}
+function setTool(t){const p=P();(p.type==='draw'?T:F).tool=t;F.from=null;document.querySelectorAll('#tools [data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));if(p.type==='free')say('औज़ार: '+t)}
+function renderTools(p){const t=$('#tools');t.innerHTML='';$('#pal').classList.remove('on');
+ if(p.type==='text')t.append(B('H1','शीर्षक',()=>ex('formatBlock','<h1>')),B('H2','उप-शीर्षक',()=>ex('formatBlock','<h2>')),B('¶','सामान्य पाठ',()=>ex('formatBlock','<p>')),
+  B('<b>B</b>','मोटा',()=>ex('bold')),B('<i>I</i>','तिरछा',()=>ex('italic')),B('<u>U</u>','रेखांकित',()=>ex('underline')),
+  B('•','बुलेट सूची',()=>ex('insertUnorderedList')),B('1.','क्रमांकित सूची',()=>ex('insertOrderedList')),
+  B('☑','चेकलिस्ट',()=>ex('insertHTML','<div class="ck"><input type="checkbox" aria-label="पूरा हुआ">&nbsp;</div>')),
+  SEL('फ़ॉन्ट',[['Georgia','सेरिफ़'],['Arial','सैंस'],['Courier New','मोनोस्पेस'],['Noto Serif Devanagari','देवनागरी'],['Brush Script MT','हस्तलिपि']],v=>ex('fontName',v)),
+  SEL('साइज़',[[2,'छोटा'],[3,'सामान्य'],[4,'मध्यम'],[5,'बड़ा'],[6,'और बड़ा'],[7,'विशाल']],v=>ex('fontSize',v)),
+  colorBtn(),B('🖍','हाईलाइट',()=>ex('hiliteColor','#FFE066')),B('⌫🖍','हाईलाइट हटाओ',()=>ex('hiliteColor','transparent')),
+  B('🔗','लिंक',()=>{const u=prompt('लिंक');if(u)ex('createLink',/^(https?:|mailto:)/.test(u)?u:'https://'+u)}),
+  B('▦','तालिका',()=>{const m=/(\d+)\D+(\d+)/.exec(prompt('पंक्ति × कॉलम','3x3')||'');if(!m)return;const r=Math.min(+m[1],20),c=Math.min(+m[2],10);ex('insertHTML','<table>'+('<tr>'+'<td><br></td>'.repeat(c)+'</tr>').repeat(r)+'</table><p><br></p>')}),
+  B('🖼','चित्र जोड़ो',()=>pickImg(o=>ex('insertHTML','<p><img src="'+o.src+'" alt="फ़ोटो" style="width:100%"></p><p><br></p>'))));
+ else if(p.type==='draw'){[['pen','✒️ पेन'],['hi','🖍 हाईलाइटर'],['eraser','⌫ इरेज़र'],['type','🔤 टाइप'],['white','⬜ वाइटनर'],['fix','📝 PDF शब्द बदलो'],['move','✂️ चुनो-खिसकाओ'],['line','╱ लाइन'],['arrow','➝ तीर'],['rect','▭ चौकोर'],['ellipse','◯ गोला'],['diamond','◇ डायमंड']].forEach(([k,l])=>t.append(B(l,l.slice(2),()=>setTool(k),k)));
+  const r=el('label');r.innerHTML='मोटाई <input type="range" min="1" max="30" value="'+T.size+'">';r.firstElementChild?.remove;r.querySelector('input').oninput=e=>T.size=+e.target.value;
+  const fb=B(fingerDraw?'☝ उंगली: ड्रॉ':'✋ उंगली: स्क्रॉल','उंगली से स्क्रॉल या ड्रॉ बदलो',()=>{fingerDraw=!fingerDraw;fb.innerHTML=fingerDraw?'☝ उंगली: ड्रॉ':'✋ उंगली: स्क्रॉल'});
+   t.append(fb,r,colorBtn(),SEL('पेज का बैकग्राउंड',[['blank','सादा'],['grid','ग्रिड'],['ruled','रूल वाला']],v=>{p.bg=v;renderStage();save()}),B('साफ़','स्याही साफ़ करो',()=>{if(!confirm('इस पेज की स्याही साफ़ करो?'))return;p.ink='';renderStage();commit(p)}));
+  setTool(T.tool)}
+ else{[['select','↖ चुनो'],['text','T लिखो'],['rect','▭ चौकोर'],['ellipse','◯ गोला'],['diamond','◇ डायमंड'],['connect','↔ जोड़ो']].forEach(([k,l])=>t.append(B(l,l.slice(2),()=>setTool(k),k)));
+  t.append(B('🖼','चित्र जोड़ो',()=>pickImg(o=>FA.img(o))),B('🗑','चुना हुआ हटाओ',()=>FA.del()),colorBtn(),B('−','ज़ूम कम',()=>FA.zoom(.8)),B('<span id="zl">100%</span>','ज़ूम रीसेट',()=>FA.reset()),B('+','ज़ूम ज़्यादा',()=>FA.zoom(1.25)));setTool(F.tool)}
+}
+$('#tools').addEventListener('mousedown',e=>{if(e.target.closest('button'))e.preventDefault()});
+function pickImg(cb){const i=$('#imgIn');i.onchange=async()=>{const f=i.files[0];i.value='';if(f)cb(await readImg(f,1000))};i.click()}
+function readImg(f,max){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=el('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);res({src:c.toDataURL('image/jpeg',.82),w:c.width,h:c.height})};im.src=r.result};r.readAsDataURL(f)})}
+document.addEventListener('selectionchange',()=>{const s=getSelection(),ed=$('#ed');if(ed&&s.rangeCount&&ed.contains(s.anchorNode))rng=s.getRangeAt(0).cloneRange()});
+function ex(c,v){const ed=$('#ed');if(!ed)return;ed.focus();if(rng){const s=getSelection();s.removeAllRanges();s.addRange(rng)}document.execCommand('styleWithCSS',false,true);document.execCommand(c,false,v)}
+
+
+// mode switch: opens the nearest page of that type, else makes one
+function renderModes(){const p=P();$('#modes').innerHTML=[['text','⌨️ टाइप'],['draw','✍️ हाथ से'],['free','🧩 बोर्ड']].map(([t,l])=>`<button class="b" data-m="${t}" aria-pressed="${p.type==='text'&&inking?t==='draw':p.type===t}">${l}</button>`).join('')}
+$('#modes').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const cur=P();if(cur.type==='text'&&b.dataset.m!=='free'){inking=b.dataset.m==='draw';renderStage();return}if(b.dataset.m===cur.type)return;inking=false;const f=N().pages.find(p=>p.type===b.dataset.m);if(f){S.cur.p=f.id;renderPages();renderStage();save()}else addPage(b.dataset.m)};
+
+// photos: keyboard delete never removes them; only the 🗑 button does
+const ib=el('div');ib.id='ib';document.body.append(ib);let pic=null;
+const sync=()=>{const ed=$('#ed');if(!ed)return;P().html=ed.innerHTML.replace(/ class="on"/g,'');touch();save();commit(P());count()};
+const hidePic=()=>{if(pic)pic.classList.remove('on');pic=null;ib.style.display='none'};
+[['छोटा',i=>i.style.width='35%'],['आधा',i=>i.style.width='60%'],['पूरा',i=>i.style.width='100%'],['⇤',i=>i.style.cssText+=';display:block;margin:8px auto 8px 0'],['↔',i=>i.style.cssText+=';display:block;margin:8px auto'],['⇥',i=>i.style.cssText+=';display:block;margin:8px 0 8px auto'],['🗑 हटाओ',i=>i.remove()]].forEach(([l,fn])=>{const b=el('button','b');b.textContent=l;b.onclick=()=>{if(!pic)return;const i=pic;hidePic();fn(i);sync()};ib.append(b)});
+function count(){const ed=$('#ed'),w=$('#wc');if(ed&&w){const t=ed.innerText.trim();w.textContent=(t?t.split(/\s+/).length:0)+' शब्द · '+t.length+' अक्षर'}}
+function guard(ed){let before=[],keep=false;
+ ed.addEventListener('beforeinput',e=>{keep=e.inputType.startsWith('delete');before=[...ed.querySelectorAll('img')]});
+ ed.addEventListener('input',()=>{if(keep){const lost=before.filter(i=>!ed.contains(i)),sel=getSelection();if(lost.length&&sel.rangeCount){const r=sel.getRangeAt(0);lost.reverse().forEach(i=>r.insertNode(i));r.collapse(false);sel.removeAllRanges();sel.addRange(r);P().html=ed.innerHTML;save();say('फ़ोटो हटाने के लिए उस पर टैप करो')}}keep=false;count()});
+ ed.addEventListener('click',e=>{hidePic();if(e.target.tagName==='IMG'){pic=e.target;pic.classList.add('on');ib.style.display='flex';ed.blur()}})}
+function findReplace(){const a=prompt('क्या खोजें?');if(!a)return;const b=prompt('किससे बदलें?');if(b===null)return;const w=document.createTreeWalker($('#ed'),NodeFilter.SHOW_TEXT);let n,c=0;while(n=w.nextNode()){const x=n.data.split(a);if(x.length>1){c+=x.length-1;n.data=x.join(b)}}sync();say(c+' जगह बदला')}
+function saveWord(){const h='<html><head><meta charset="utf-8"></head><body>'+$('#ed').innerHTML+'</body></html>',a=el('a');a.href=URL.createObjectURL(new Blob(['\ufeff',h],{type:'application/msword'}));a.download=(N().title||'note')+'.doc';a.click()}
+function extraTools(t){const s=el('span','sep');t.append(s,B('⇤','बाएँ',()=>ex('justifyLeft')),B('↔','बीच में',()=>ex('justifyCenter')),B('⇥','दाएँ',()=>ex('justifyRight')),B('☰','बराबर',()=>ex('justifyFull')),B('<s>S</s>','काटो',()=>ex('strikeThrough')),B('→|','इंडेंट बढ़ाओ',()=>ex('indent')),B('|←','इंडेंट घटाओ',()=>ex('outdent')),B('Tx','फ़ॉर्मैट साफ़',()=>ex('removeFormat')),B('🔍 बदलो','खोजो और बदलो',findReplace),B('📄 Word','Word फ़ाइल सेव करो',saveWord));
+ const img=t.querySelector('[aria-label="चित्र जोड़ो"]');img.innerHTML='🖼 फ़ोटो';t.prepend(img)}
+
+
+// download PDF, clear all, backup, zoom
+const loadImg=src=>new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.src=src});
+async function shot(html,p){const d=el('div');d.style.cssText='position:fixed;left:-9999px;top:0;width:'+(p.ow||794)+'px;background:#fff;color:#111';d.innerHTML=html;const pa=d.querySelector('.paper');let ov;if(p.over&&pa){ov=await loadImg(p.over);pa.style.margin='0';pa.style.borderRadius='0';pa.style.boxShadow='none';pa.style.minHeight=ov.height*p.ow/ov.width+'px'}document.body.append(d);try{const c=await html2canvas(d,{backgroundColor:'#fff',scale:1.5});if(ov){const k=c.getContext('2d');k.setTransform(1,0,0,1,0,0);k.drawImage(ov,0,0,ov.width,ov.height,0,0,c.width,ov.height*c.width/ov.width)}return c}finally{d.remove()}}
+async function downloadPdf(){if(!window.jspdf||!window.html2canvas){alert('PDF के लिए एक बार इंटरनेट चालू करके ऐप दोबारा खोलो');return}
+ try{say('PDF बन रही है…');let doc;let no=0;const put=c=>{if(S.num){const k=c.getContext('2d');k.save();k.globalCompositeOperation='source-over';k.fillStyle='#555';k.textAlign='center';k.font=Math.round(c.width/55)+'px sans-serif';k.fillText(N().title||'',c.width/2,c.width/40);k.fillText(String(++no),c.width/2,c.height-c.width/60);k.restore()}const w=595,h=w*c.height/c.width,o=h>w?'p':'l';if(!doc)doc=new jspdf.jsPDF({unit:'pt',format:[w,h],orientation:o});else doc.addPage([w,h],o);doc.addImage(c.toDataURL('image/jpeg',.85),'JPEG',0,0,w,h)};
+  buildPrint();const parts=[...$('#printRoot').querySelectorAll('.pp')].map(d=>d.innerHTML);$('#printRoot').innerHTML='';
+  for(const[i,p]of N().pages.entries()){
+   if(p.type==='draw'){const c=el('canvas');c.width=p.w;c.height=p.h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,p.w,p.h);for(const src of[p.base,p.ink])if(src)x.drawImage(await loadImg(src),0,0,p.w,p.h);put(c)}
+   else{const c=await shot(parts[i],p),H=Math.round(c.width*1.414);for(let y=0;y<c.height;y+=H){const q=el('canvas');q.width=c.width;q.height=H;const x=q.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,q.width,H);x.drawImage(c,0,-y);put(q)}}}
+  doc.save((N().title||'note')+'.pdf');say('PDF डाउनलोड हुई')}catch(e){alert('PDF नहीं बनी: '+e.message)}}
+$('#expPdf').textContent='⬇ PDF';$('#expPdf').onclick=downloadPdf;$('#impPdf').textContent='📂 PDF खोलो';
+function clearAll(){if(!confirm('इस नोट के सारे पेज की हाथ की लिखाई मिटानी है? (टाइप किया हुआ और PDF बना रहेगा)'))return;N().pages.forEach(p=>{if(p.over){hist(p);p.over='';commit(p)}if(p.type==='draw'){hist(p);p.ink='';commit(p)}});renderStage();save()}
+let zm=1;function zoomSheet(f){zm=clamp(zm*f,1,3);const s=$('.sheet');if(s){s.style.width=zm*100+'%';s.style.maxWidth='none';s.style.margin='0'}}
+const tb=$('[role=toolbar]');[B('💾 बैकअप','सारे नोट का बैकअप',()=>{const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='notes-backup.json';a.click()}),B('♻ वापस लाओ','बैकअप से वापस लाओ',()=>{const i=el('input');i.type='file';i.onchange=async()=>{try{const d=JSON.parse(await i.files[0].text());if(!d.notes.length||!d.cur)throw 0;if(!confirm('अभी के सारे नोट बैकअप से बदल जाएँगे। पक्का?'))return;S=d;renderAll();save()}catch(e){alert('यह सही बैकअप फ़ाइल नहीं है')}};i.click()})].forEach(b=>tb.append(b));
+tb.append(B('# पेज नंबर','PDF में पेज नंबर और शीर्षक',()=>{S.num=!S.num;save();alert(S.num?'PDF में पेज नंबर और शीर्षक आएँगे':'पेज नंबर बंद')}));
+tb.insertBefore($('#impPdf'),$('#title').nextSibling);tb.insertBefore($('#expPdf'),$('#impPdf').nextSibling);
+
+// remove opened PDFs: this one, or all, with undo
+const pdfName=p=>p.pdf||(p.base?String(p.title||'PDF').replace(/ \d+$/,''):null);
+let gone=null;
+const pm=el('div');pm.style.cssText='position:fixed;left:8px;right:8px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;display:none;flex-direction:column;gap:8px;padding:12px;background:var(--card);border-radius:16px;box-shadow:0 4px 24px #0006';document.body.append(pm);
+function dropPdf(test){const n=N();gone={id:n.id,pages:n.pages.slice(),cur:S.cur.p};n.pages=n.pages.filter(p=>!(pdfName(p)&&test(p)));if(!n.pages.length)n.pages.push(mkPage('text'));S.cur.p=n.pages[0].id;inking=false;touch();save();renderAll()}
+function undoDrop(){const n=S.notes.find(x=>x.id===gone.id);if(n){const added=n.pages.filter(p=>!gone.pages.includes(p)&&(p.html||p.ink||p.over||p.items.length));n.pages=gone.pages.concat(added);S.cur.n=n.id;S.cur.p=gone.cur;save();renderAll()}gone=null}
+function pdfMenu(){pm.innerHTML='';const add=(l,fn)=>{const b=el('button','b');b.textContent=l;b.onclick=()=>{pm.style.display='none';if(fn)fn()};pm.append(b)};
+ const all=N().pages.filter(pdfName),cur=pdfName(P()),names=new Set(all.map(pdfName));
+ if(cur&&names.size>1)add('सिर्फ़ यह PDF हटाओ ('+cur+')',()=>dropPdf(p=>pdfName(p)===cur));
+ if(all.length)add('🗑 खुली PDF पूरी हटाओ ('+all.length+' पेज, उस पर लिखा भी)',()=>dropPdf(()=>true));
+ if(gone)add('↩ PDF undo करो',undoDrop);
+ if(!all.length&&!gone){const t=el('div');t.textContent='इस नोट में कोई PDF नहीं है।';pm.append(t)}
+ add('बंद करो');pm.style.display='flex'}
+$('#impPdf').after(B('✖ PDF हटाओ','खुली PDF हटाओ',pdfMenu));
+function drawTools(t){t.append(B('🧹 सारे पेज साफ़','सारे पेज साफ़ करो',clearAll),B('🔍＋','बड़ा करो',()=>zoomSheet(1.4)),B('🔍－','छोटा करो',()=>zoomSheet(1/1.4)))}
+
+
+function fixText(x,p,[u,w],c){const t=(p.txt||[]).find(([a,b,wd,h])=>u>=a&&u<=a+wd&&w>=b-4&&w<=b+h+6);
+ if(!t){alert(p.txt&&p.txt.length?'किसी शब्द/लाइन पर ठीक से टैप करो':'इस पेज में बदलने लायक text नहीं है (scan हो सकता है, या PDF दोबारा खोलो)');return}
+ const v=prompt('नया text',t[4]);if(v===null)return;const[a,b,wd,h]=t;x.globalCompositeOperation='source-over';x.globalAlpha=1;x.fillStyle='#fff';x.fillRect(a-2,b-3,wd+4,h*1.35+3);x.fillStyle='#111';x.font=h+'px sans-serif';x.textBaseline='alphabetic';x.fillText(v,a,b+h);t[4]=v;p.ink=c.toDataURL();commit(p)}
+let pick=null;
+function moveSel(e,c,x,p,pt){const sh=c.parentNode,[u,w]=pt(e);c.setPointerCapture(e.pointerId);
+ const show=(a,b,wd,h)=>{let d=sh.querySelector('.mq');if(!d){d=el('div','mq');d.style.cssText='position:absolute;border:2px dashed #0A5FD6;pointer-events:none';sh.append(d)}Object.assign(d.style,{left:a/p.w*100+'%',top:b/p.h*100+'%',width:wd/p.w*100+'%',height:h/p.h*100+'%'})};
+ const inside=pick&&pick.c===c&&u>=pick.x&&u<=pick.x+pick.w&&w>=pick.y&&w<=pick.y+pick.h;
+ if(inside){const k=pick,img=x.getImageData(k.x,k.y,k.w,k.h),tmp=el('canvas');tmp.width=k.w;tmp.height=k.h;tmp.getContext('2d').putImageData(img,0,0);x.clearRect(k.x,k.y,k.w,k.h);const rest=x.getImageData(0,0,p.w,p.h);let nx=k.x,ny=k.y;
+  const draw=()=>{x.putImageData(rest,0,0);x.globalCompositeOperation='source-over';x.globalAlpha=1;x.drawImage(tmp,nx,ny);show(nx,ny,k.w,k.h)};draw();
+  c.onpointermove=m=>{const[a,b]=pt(m);nx=k.x+a-u;ny=k.y+b-w;draw()};c.onpointerup=c.onpointercancel=()=>{c.onpointermove=c.onpointerup=null;pick=null;sh.querySelector('.mq')?.remove();p.ink=c.toDataURL();commit(p);renderStage()}}
+ else{let r=null;c.onpointermove=m=>{const[a,b]=pt(m);r={c,x:Math.round(Math.min(a,u)),y:Math.round(Math.min(b,w)),w:Math.round(Math.abs(a-u)),h:Math.round(Math.abs(b-w))};show(r.x,r.y,r.w,r.h)};
+  c.onpointerup=c.onpointercancel=()=>{c.onpointermove=c.onpointerup=null;pick=r&&r.w>5&&r.h>5?r:null}}}
+function voice(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){alert('इस ब्राउज़र में बोलकर लिखना नहीं चलता। Chrome में खोलो, या कीबोर्ड का 🎤 दबाओ।');return}
+ const r=new R();r.lang='hi-IN';r.onresult=e=>ex('insertText',e.results[0][0].transcript+' ');r.onerror=()=>alert('आवाज़ नहीं मिली। माइक की अनुमति और इंटरनेट जाँचो।');r.start();say('बोलो')}
+
+
+// handwriting on top of the same typed page
+let inking=false,iTool='pen';
+function overlay(p,st){const ed=$('#ed'),box=el('div');box.style.cssText='position:relative;max-width:794px;margin:0 auto';ed.before(box);box.append(ed);
+ const c=el('canvas');c.id='ov';c.style.cssText='position:absolute;left:0;top:0;touch-action:none;pointer-events:'+(inking?'auto':'none');box.append(c);const x=c.getContext('2d');
+ const size=img=>{const w=ed.offsetWidth,h=Math.max(ed.offsetHeight,img?img.height*w/img.width:0);c.width=w;c.height=h;c.style.width=w+'px';c.style.height=h+'px';ed.style.minHeight=h+'px';if(img)x.drawImage(img,0,0,w,img.height*w/img.width)};
+ const load=()=>{if(!c.isConnected)return;if(p.over){const i=new Image();i.onload=()=>size(i);i.src=p.over}else size()};
+ Promise.all([...ed.querySelectorAll('img')].map(i=>i.decode().catch(()=>{}))).then(load);
+ if(!inking)return;ed.contentEditable=false;hidePic();let last=null;
+ const pt=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ const line=(a,b)=>{x.globalCompositeOperation=iTool==='eraser'?'destination-out':'source-over';x.globalAlpha=iTool==='hi'?.35:1;x.strokeStyle=col;x.lineCap=x.lineJoin='round';x.lineWidth=iTool==='pen'?3:iTool==='hi'?14:22;x.beginPath();x.moveTo(...a);x.lineTo(...b);x.stroke()};
+ c.onpointerdown=e=>{if(!e.isPrimary)return;e.preventDefault();c.setPointerCapture(e.pointerId);last=pt(e);line(last,[last[0]+.1,last[1]])};
+ c.onpointermove=e=>{if(!last)return;const n=pt(e);line(last,n);last=n};
+ c.onpointerup=c.onpointercancel=()=>{if(!last)return;last=null;p.over=c.toDataURL();p.ow=box.offsetWidth;commit(p)}}
+function inkTools(p){const t=$('#tools');t.innerHTML='';const st=$('#stage');
+ [['pen','✒️ पेन'],['hi','🖍 हाईलाइटर'],['eraser','⌫ इरेज़र']].forEach(([k,l])=>{const b=B(l,l,()=>{iTool=k;inkTools(p)});b.setAttribute('aria-pressed',iTool===k);t.append(b)});
+ t.append(colorBtn(),B('⬆','ऊपर सरकाओ',()=>st.scrollBy(0,-250)),B('⬇','नीचे सरकाओ',()=>st.scrollBy(0,250)),B('साफ़','लिखाई साफ़ करो',()=>{if(!confirm('इस पेज की लिखाई साफ़ करो?'))return;p.over='';commit(p);renderStage()}))}
+
+// stage
+function renderStage(){pick=null;const st=$('#stage'),p=P();st.innerHTML='';st.className=p.type;hist(p);FA={};rng=null;hidePic();renderModes();renderTools(p);if(p.type==='text')extraTools($('#tools'));if(p.type==='text')$('#tools').prepend(B('🎤 बोलो','बोलकर लिखो',voice));if(p.type==='draw'){zm=1;drawTools($('#tools'))}({text:stText,draw:stDraw,free:stFree})[p.type](p,st);st.scrollTop=0}
+function stText(p,st){const ed=el('div','paper');ed.id='ed';ed.contentEditable=true;ed.setAttribute('role','textbox');ed.setAttribute('aria-multiline','true');ed.setAttribute('aria-label','नोट लिखने की जगह');ed.innerHTML=p.html;st.append(ed);setTimeout(()=>{if(ed.isConnected){overlay(p,st);if(inking)inkTools(p)}});const wc=el('div');wc.id='wc';st.append(wc);guard(ed);count();let t;
+ ed.oninput=()=>{p.html=ed.innerHTML;touch();save();clearTimeout(t);t=setTimeout(()=>commit(p),600)};
+ ed.onchange=e=>{if(e.target.type==='checkbox'){e.target.toggleAttribute('checked',e.target.checked);p.html=ed.innerHTML;commit(p)}}}
+function head(x,x1,y1,x2,y2){const a=Math.atan2(y2-y1,x2-x1),s=12+T.size*2;x.beginPath();x.moveTo(x2,y2);x.lineTo(x2-s*Math.cos(a-.45),y2-s*Math.sin(a-.45));x.moveTo(x2,y2);x.lineTo(x2-s*Math.cos(a+.45),y2-s*Math.sin(a+.45));x.stroke()}
+function stDraw(p,st){const sh=el('div','sheet bg-'+p.bg);sh.style.maxWidth=p.w+'px';sh.style.aspectRatio=p.w+'/'+p.h;
+ if(p.base){const im=new Image();im.alt='';im.src=p.base;sh.append(im)}
+ const c=el('canvas');c.width=p.w;c.height=p.h;c.setAttribute('role','img');c.setAttribute('aria-label','चित्र बनाने का पेज');sh.append(c);st.append(sh);
+ const x=c.getContext('2d');x.lineCap=x.lineJoin='round';if(p.ink){const im=new Image();im.onload=()=>x.drawImage(im,0,0);im.src=p.ink}
+ const pt=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*p.w/r.width,(e.clientY-r.top)*p.h/r.height]};let s=null;
+ const sty=e=>{const t=T.tool;x.globalCompositeOperation=t==='eraser'?'destination-out':'source-over';x.globalAlpha=t==='hi'?.35:1;x.strokeStyle=x.fillStyle=t==='white'?'#fff':col;let w=T.size*(t==='hi'?3:t==='eraser'||t==='white'?5:1);if(e.pointerType==='pen'&&e.pressure)w*=.4+e.pressure*1.2;x.lineWidth=w};
+ const move=(e,a,b)=>{const t=T.tool;sty(e);
+  if(t==='pen'||t==='eraser'||t==='white'){x.beginPath();x.moveTo(s.la,s.lb);x.lineTo(a,b);x.stroke();s.la=a;s.lb=b;return}
+  x.putImageData(s.pre,0,0);sty(e);x.beginPath();
+  if(t==='hi'){s.pts.push([a,b]);s.pts.forEach(([u,v],i)=>i?x.lineTo(u,v):x.moveTo(u,v));x.stroke()}
+  else if(t==='line'||t==='arrow'){x.moveTo(s.a,s.b);x.lineTo(a,b);x.stroke();if(t==='arrow')head(x,s.a,s.b,a,b)}
+  else if(t==='rect')x.strokeRect(s.a,s.b,a-s.a,b-s.b);
+  else if(t==='ellipse'){x.ellipse((s.a+a)/2,(s.b+b)/2,Math.abs(a-s.a)/2,Math.abs(b-s.b)/2,0,0,7);x.stroke()}
+  else{const mx=(s.a+a)/2,my=(s.b+b)/2;x.moveTo(mx,s.b);x.lineTo(a,my);x.lineTo(mx,b);x.lineTo(s.a,my);x.closePath();x.stroke()}};
+ c.onpointerdown=e=>{e.preventDefault();if(!e.isPrimary)return;
+  if(T.tool==='move'){moveSel(e,c,x,p,pt);return}
+  if(T.tool==='fix'){fixText(x,p,pt(e),c);return}
+  if(T.tool==='type'){const v=prompt('क्या लिखना है?');if(!v)return;const[u,w]=pt(e),z=18+T.size*2;x.globalCompositeOperation='source-over';x.globalAlpha=1;x.fillStyle=col;x.font=z+'px sans-serif';v.split('\\n').forEach((l,i)=>x.fillText(l,u,w+i*z*1.3));p.ink=c.toDataURL();commit(p);return}
+  if(e.pointerType==='touch'&&!fingerDraw){const sc=$('#stage');c.setPointerCapture(e.pointerId);let ly=e.clientY,lx=e.clientX;
+   c.onpointermove=m=>{sc.scrollTop-=m.clientY-ly;sc.scrollLeft-=m.clientX-lx;ly=m.clientY;lx=m.clientX};
+   c.onpointerup=c.onpointercancel=()=>{c.onpointermove=mv;c.onpointerup=c.onpointercancel=up};return}
+c.setPointerCapture(e.pointerId);const[a,b]=pt(e);s={a,b,la:a,lb:b,pts:[[a,b]],pre:x.getImageData(0,0,p.w,p.h)};move(e,a,b)};
+ const mv=e=>{if(s){const[a,b]=pt(e);move(e,a,b)}},up=()=>{if(!s)return;s=null;x.globalCompositeOperation='source-over';x.globalAlpha=1;p.ink=c.toDataURL();commit(p)};
+ c.onpointermove=mv;c.onpointerup=c.onpointercancel=up}
+
+// freeform canvas
+const lab=i=>({text:'टेक्स्ट बॉक्स',shape:'आकार',img:'चित्र'}[i.k])+(i.text?': '+i.text.slice(0,40):'');
+const shapeSvg=i=>{const c=esc(i.color),a=`fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="3" vector-effect="non-scaling-stroke"`;
+ return`<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${i.shape==='ellipse'?`<ellipse cx="50" cy="50" rx="48" ry="48" ${a}/>`:i.shape==='diamond'?`<polygon points="50,2 98,50 50,98 2,50" ${a}/>`:`<rect x="2" y="2" width="96" height="96" rx="8" ${a}/>`}</svg>`};
+const itemHtml=i=>`<div class="it ${i.k}" data-id="${i.id}" tabindex="0" role="group" aria-label="${esc(lab(i))}" style="left:${i.x}px;top:${i.y}px;width:${i.w}px;height:${i.h}px;--c:${esc(i.color)}">${i.k==='img'?`<img alt="" src="${i.src}" draggable="false">`:(i.k==='shape'?shapeSvg(i):'')+`<div class="tx">${esc(i.text||'')}</div>`}</div>`;
+const ctr=i=>[i.x+i.w/2,i.y+i.h/2];
+function edge(i,tx,ty){const[cx,cy]=ctr(i),dx=tx-cx,dy=ty-cy;if(!dx&&!dy)return[cx,cy];const k=Math.min(i.w/2/(Math.abs(dx)||1e-9),i.h/2/(Math.abs(dy)||1e-9));return[cx+dx*k,cy+dy*k]}
+function connSvg(p){const L=p.conn.map(c=>{const a=p.items.find(i=>i.id===c.a),b=p.items.find(i=>i.id===c.b);if(!a||!b)return'';const[ax,ay]=ctr(a),[bx,by]=ctr(b),[x1,y1]=edge(a,bx,by),[x2,y2]=edge(b,ax,ay);return`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#555" stroke-width="2.5" marker-end="url(#ar)"/>`}).join('');
+ return`<svg class="cn" width="1" height="1" style="position:absolute;left:0;top:0;overflow:visible;pointer-events:none" aria-hidden="true"><defs><marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="#555"/></marker></defs>${L}</svg>`}
+function stFree(p,st){const vp=el('div','vp'),w=el('div','world'),V=p.view,ptrs=new Map(),find=id=>p.items.find(i=>i.id===id);let sel=null,drag=null,ct;
+ vp.tabIndex=0;vp.setAttribute('role','application');vp.setAttribute('aria-label','फ्रीफ़ॉर्म कैनवास। आइटम पर Tab से आओ, तीर कुंजियों से हिलाओ, Enter से लिखो, Delete से हटाओ।');vp.append(w);st.append(vp);
+ const apply=()=>{w.style.transform=`translate(${V.x}px,${V.y}px) scale(${V.z})`;vp.style.backgroundPosition=`${V.x}px ${V.y}px`;vp.style.backgroundSize=`${24*V.z}px ${24*V.z}px`;const z=$('#zl');if(z)z.textContent=Math.round(V.z*100)+'%'};
+ const zoomAt=(mx,my,f)=>{const nz=clamp(V.z*f,.2,3),k=nz/V.z;V.x=mx-(mx-V.x)*k;V.y=my-(my-V.y)*k;V.z=nz;apply();save()};
+ const wp=e=>{const r=vp.getBoundingClientRect();return[(e.clientX-r.left-V.x)/V.z,(e.clientY-r.top-V.y)/V.z]};
+ const mark=()=>w.querySelectorAll('.it').forEach(e=>{const on=e.dataset.id===sel;e.classList.toggle('sel',on);const r=e.querySelector('.rz');if(r)r.remove();if(on)e.insertAdjacentHTML('beforeend','<div class="rz" aria-hidden="true"></div>')});
+ const build=()=>{w.innerHTML=connSvg(p)+p.items.map(itemHtml).join('');mark()};
+ const place=i=>{const e=w.querySelector(`[data-id="${i.id}"]`);if(e){e.style.left=i.x+'px';e.style.top=i.y+'px';e.style.width=i.w+'px';e.style.height=i.h+'px'}};
+ const redraw=()=>{w.querySelector('.cn').outerHTML=connSvg(p)};
+ const select=id=>{sel=id;mark()};const later=()=>{clearTimeout(ct);ct=setTimeout(()=>commit(p),400)};
+ function add(k,x,y,extra){const shape=['rect','ellipse','diamond'].includes(k);const i=Object.assign({id:uid(),k:shape?'shape':k,shape:shape?k:undefined,x:Math.round(x-(shape?70:100)),y:Math.round(y-(shape?50:30)),w:shape?140:200,h:shape?100:60,text:'',color:col},extra);p.items.push(i);build();select(i.id);commit(p);if(i.k!=='img'){setTool('select');edit(w.querySelector(`[data-id="${i.id}"]`))}return i}
+ function edit(e){const i=find(e.dataset.id),tx=e.querySelector('.tx');if(!tx)return;tx.contentEditable='plaintext-only';if(tx.contentEditable!=='plaintext-only')tx.contentEditable='true';tx.focus();
+  const done=()=>{tx.removeEventListener('blur',done);tx.contentEditable='false';i.text=tx.innerText.replace(/\n$/,'');e.setAttribute('aria-label',lab(i));commit(p)};tx.addEventListener('blur',done)}
+ function pick(id){if(!F.from){F.from=id;say('पहला आइटम चुना। अब दूसरा चुनो।');return}if(id!==F.from){const k=p.conn.findIndex(c=>(c.a===F.from&&c.b===id)||(c.a===id&&c.b===F.from));k>-1?p.conn.splice(k,1):p.conn.push({id:uid(),a:F.from,b:id});redraw();commit(p);say(k>-1?'कनेक्शन हटाया':'तीर जुड़ा')}F.from=null}
+ function del(){if(!sel)return;p.items=p.items.filter(i=>i.id!==sel);p.conn=p.conn.filter(c=>c.a!==sel&&c.b!==sel);sel=null;build();commit(p);say('हटाया')}
+ FA={zoom:f=>{const r=vp.getBoundingClientRect();zoomAt(r.width/2,r.height/2,f)},reset:()=>{V.x=40;V.y=40;V.z=1;apply();save()},del,
+  img:o=>{const r=vp.getBoundingClientRect(),k=Math.min(1,300/o.w);add('img',(r.width/2-V.x)/V.z,(r.height/2-V.y)/V.z,{src:o.src,w:Math.round(o.w*k),h:Math.round(o.h*k)})},
+  recolor:c=>{const i=find(sel);if(i){i.color=c;build();commit(p)}}};
+ vp.onpointerdown=e=>{if(e.target.isContentEditable)return;vp.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+  if(ptrs.size===2){const[a,b]=[...ptrs.values()];drag={k:'pinch',d:Math.hypot(a[0]-b[0],a[1]-b[1]),z:V.z};return}
+  const it=e.target.closest('.it'),[x,y]=wp(e);
+  if(F.tool==='connect'){if(it)pick(it.dataset.id);return}
+  if(it){const o=find(it.dataset.id);select(o.id);drag=e.target.classList.contains('rz')?{k:'rz',sx:e.clientX,sy:e.clientY,w:o.w,h:o.h,o}:{k:'mv',sx:e.clientX,sy:e.clientY,x:o.x,y:o.y,o};return}
+  if(['text','rect','ellipse','diamond'].includes(F.tool)){add(F.tool,x,y);return}
+  select(null);vp.focus();drag={k:'pan',sx:e.clientX,sy:e.clientY,x:V.x,y:V.y}};
+ vp.onpointermove=e=>{if(ptrs.has(e.pointerId))ptrs.set(e.pointerId,[e.clientX,e.clientY]);if(!drag)return;
+  if(drag.k==='pinch'&&ptrs.size===2){const[a,b]=[...ptrs.values()],r=vp.getBoundingClientRect(),nz=clamp(drag.z*Math.hypot(a[0]-b[0],a[1]-b[1])/drag.d,.2,3);zoomAt((a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top,nz/V.z);return}
+  const dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;
+  if(drag.k==='pan'){V.x=drag.x+dx;V.y=drag.y+dy;apply()}
+  else if(drag.k==='mv'){drag.m=1;drag.o.x=Math.round(drag.x+dx/V.z);drag.o.y=Math.round(drag.y+dy/V.z);place(drag.o);redraw()}
+  else if(drag.k==='rz'){drag.m=1;drag.o.w=Math.max(40,Math.round(drag.w+dx/V.z));drag.o.h=Math.max(30,Math.round(drag.h+dy/V.z));place(drag.o);redraw()}};
+ vp.onpointerup=vp.onpointercancel=e=>{ptrs.delete(e.pointerId);if(drag&&drag.m)commit(p);if(drag&&drag.k==='pan')save();if(!ptrs.size)drag=null};
+ vp.addEventListener('wheel',e=>{e.preventDefault();const r=vp.getBoundingClientRect();if(e.ctrlKey||e.metaKey)zoomAt(e.clientX-r.left,e.clientY-r.top,Math.exp(-e.deltaY*.01));else{V.x-=e.deltaX;V.y-=e.deltaY;apply();save()}},{passive:false});
+ vp.ondblclick=e=>{const it=e.target.closest('.it');if(it&&find(it.dataset.id).k!=='img')edit(it)};
+ w.addEventListener('focusin',e=>{const i=e.target.closest&&e.target.closest('.it');if(i&&!e.target.isContentEditable&&sel!==i.dataset.id)select(i.dataset.id)});
+ vp.onkeydown=e=>{if(e.target.isContentEditable){if(e.key==='Escape'){const i=e.target.closest('.it');e.target.blur();i&&i.focus()}return}
+  const o=find(sel),s=e.shiftKey?40:10,d=({ArrowLeft:[-s,0],ArrowRight:[s,0],ArrowUp:[0,-s],ArrowDown:[0,s]})[e.key];
+  if(d){e.preventDefault();if(o){o.x+=d[0];o.y+=d[1];place(o);redraw();later()}else{V.x-=d[0]*2;V.y-=d[1]*2;apply()}}
+  else if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();del()}
+  else if(e.key==='Enter'&&o){e.preventDefault();F.tool==='connect'?pick(o.id):o.k!=='img'&&edit(w.querySelector(`[data-id="${o.id}"]`))}
+  else if(e.key==='+'||e.key==='=')FA.zoom(1.25);else if(e.key==='-')FA.zoom(.8);else if(e.key==='Escape')select(null)};
+ build();apply()}
+
+// PDF import / export
+$('#impPdf').onclick=()=>$('#pdfIn').click();
+$('#pdfIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ if(!window.pdfjsLib){say('PDF लाइब्रेरी लोड नहीं हुई। इंटरनेट जाँचो।');return}
+ pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+ try{say('PDF खुल रही है…');const doc=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise,n=N(),at=n.pages.findIndex(p=>p.id===S.cur.p),add=[],max=Math.min(doc.numPages,40);
+  for(let i=1;i<=max;i++){const pg=await doc.getPage(i),v0=pg.getViewport({scale:1}),sc=900/v0.width,v=pg.getViewport({scale:sc}),c=el('canvas');c.width=900;c.height=Math.round(v.height);await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise;
+   const p=mkPage('draw');p.bg='blank';p.w=c.width;p.h=c.height;p.base=c.toDataURL('image/jpeg',.7);p.title=f.name.slice(0,18)+' '+i;p.pdf=f.name;p.txt=(await pg.getTextContent()).items.filter(t=>t.str.trim()).map(t=>{const[a,b]=v.convertToViewportPoint(t.transform[4],t.transform[5]),h=Math.hypot(t.transform[2],t.transform[3])*sc;return[a,b-h,t.width*sc,h,t.str]});add.push(p)}
+  n.pages.splice(at+1,0,...add);S.cur.p=add[0].id;touch();save();renderPages();renderStage();say(max+' PDF पेज जुड़े'+(doc.numPages>max?' (पहले 40)':'')+'। इन पर लिख और बना सकते हो।')}catch(err){say('PDF नहीं खुली')}};
+function buildPrint(){const n=N(),r=$('#printRoot');r.innerHTML='<h1 class="pt">'+esc(n.title||'बिना शीर्षक')+'</h1>';
+ n.pages.forEach(p=>{const d=el('div','pp');
+  if(p.type==='text')d.innerHTML='<div class="paper">'+p.html+'</div>';
+  else if(p.type==='draw')d.innerHTML=`<div class="sheet bg-${p.bg}" style="aspect-ratio:${p.w}/${p.h}">${p.base?`<img src="${p.base}" alt="">`:''}${p.ink?`<img src="${p.ink}" alt="">`:''}</div>`;
+  else if(p.items.length){const x0=Math.min(...p.items.map(i=>i.x))-20,y0=Math.min(...p.items.map(i=>i.y))-20,bw=Math.max(...p.items.map(i=>i.x+i.w))+20-x0,bh=Math.max(...p.items.map(i=>i.y+i.h))+20-y0,sc=Math.min(1.2,700/bw);
+   d.innerHTML=`<div class="fx" style="height:${bh*sc}px;width:${bw*sc}px"><div class="world" style="transform:scale(${sc}) translate(${-x0}px,${-y0}px)">${connSvg(p)}${p.items.map(itemHtml).join('')}</div></div>`}
+  r.append(d)})}
+addEventListener('beforeprint',buildPrint);addEventListener('afterprint',()=>$('#printRoot').innerHTML='');
+$('#expPdf').onclick=downloadPdf;
+
+// shortcuts
+addEventListener('keydown',e=>{const m=e.ctrlKey||e.metaKey,k=e.key.toLowerCase(),t=e.target;
+ if(m&&(k==='z'||k==='y')){if((/INPUT|SELECT/.test(t.tagName)&&t.type!=='checkbox')||(t.closest&&t.closest('.tx[contenteditable]')))return;e.preventDefault();(k==='y'||e.shiftKey)?redo():undo()}
+ else if(m&&k==='k'){e.preventDefault();$('#side').classList.add('open');$('#q').focus()}
+ else if(m&&k==='p'){e.preventDefault();$('#expPdf').click()}
+ else if(e.altKey&&k==='n'){e.preventDefault();newNote()}else if(e.altKey&&k==='p'){e.preventDefault();addPage('text')}});
+function renderAll(){renderSide();renderPages();$('#title').value=N().title;renderStage()}
+(async()=>{try{const d=await idb('readonly',o=>o.get(KEY));if(d)S=JSON.parse(d)}catch(e){}theme();renderPal();renderAll()})();
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');navigator.storage&&navigator.storage.persist&&navigator.storage.persist();</script>
+</body>
+</html>
